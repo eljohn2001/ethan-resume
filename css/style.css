@@ -223,8 +223,8 @@ main { padding-top: var(--header-h); }
 
 .brand { display: inline-flex; align-items: center; gap: var(--s-2); height: 40px; padding: 0 14px 0 6px; border-radius: var(--r-pill); font-weight: 600; letter-spacing: -0.02em; }
 .brand-mark {
-  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
-  background: var(--ink); color: var(--on-ink); font-size: 12px; font-weight: 600; letter-spacing: 0;
+  display: block; flex: none; width: 30px; height: 30px; border-radius: 50%; object-fit: cover;
+  background: var(--bg-2); box-shadow: 0 0 0 1px var(--line);
 }
 .brand small { display: none; margin-left: 2px; font-family: var(--mono); font-size: var(--fs-micro); font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
 @media (min-width: 560px) { .brand small { display: inline; } }
