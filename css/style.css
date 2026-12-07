@@ -1,0 +1,1420 @@
+/* ==========================================================================
+   Eljohn "Ethan" S. Crisostomo — digital resume
+   One stylesheet. Tokens first; the parts below are shared with ethan.stoodioph.com
+   (glass controls, the toolkit folders) so the two sites look like one family.
+   ========================================================================== */
+
+
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #ffffff;
+  --bg-2: #f5f5f7;
+  --text: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #86868b;
+  --line: rgba(0, 0, 0, 0.08);
+  --ink: #1d1d1f;
+  --on-ink: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.72);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 160px;
+
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-card: 22px;
+  --r-pill: 9999px;
+
+  /* Small type: section labels and the tiny mono notes under diagrams */
+  --fs-label: 12px;
+  --fs-micro: 11px;
+
+  /* Accents: Lighthouse green (dot/ring) and its readable text shade, the rating stars */
+  --paper: #ffffff; /* product renders: white in light and dark */
+  --ok: #34c759;
+  --ok-text: #248a3d;
+  --star: #f5a623;
+
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --container: 1120px;
+  --gutter: var(--s-4);
+  --nav-h: 64px;
+  --header-h: 112px; /* phones and tablets: brand row + section row */
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #000000;
+  --bg-2: #161617;
+  --text: #f5f5f7;
+  --text-2: #a1a1a6;
+  --text-3: #858589;
+  --line: rgba(255, 255, 255, 0.1);
+  --ink: #f5f5f7;
+  --on-ink: #000000;
+  --ok-text: #34c759;
+  --nav-bg: rgba(0, 0, 0, 0.6);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000;
+    --bg-2: #161617;
+    --text: #f5f5f7;
+    --text-2: #a1a1a6;
+    --text-3: #858589;
+    --line: rgba(255, 255, 255, 0.1);
+    --ink: #f5f5f7;
+    --on-ink: #000000;
+    --ok-text: #34c759;
+    --nav-bg: rgba(0, 0, 0, 0.6);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: var(--s-5); }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color 0.4s var(--ease), color 0.4s var(--ease);
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: var(--s-1); }
+
+.skip-link {
+  position: absolute; left: var(--s-4); top: -100px; z-index: 200;
+  padding: var(--s-2) var(--s-4); border-radius: var(--r-pill);
+  background: var(--ink); color: var(--on-ink);
+}
+.skip-link:focus { top: var(--s-4); }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+main { padding-top: var(--header-h); }
+@media (min-width: 1100px) { :root { --header-h: var(--nav-h); } }
+
+.section { padding: var(--s-8) 0; border-top: 1px solid var(--line); }
+.section--flush { border-top: 0; }
+@media (min-width: 1024px) { .section { padding: var(--s-9) 0; } }
+
+.section-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: var(--s-4); margin-bottom: var(--s-7);
+}
+
+/* ---------- Type ---------- */
+.eyebrow {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: var(--s-3);
+}
+
+.title-2tone {
+  font-size: clamp(44px, 7vw, 96px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.title-2tone .line { display: block; }
+.title-2tone .line + .line { color: var(--text-2); }
+.title-2tone em { font-style: normal; color: var(--text); }
+
+.title-section {
+  font-size: clamp(32px, 4.4vw, 56px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.title-section em { font-style: normal; color: var(--text-2); }
+
+.lead { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; color: var(--text-2); max-width: 36em; }
+.muted { color: var(--text-2); }
+
+/* ---------- Buttons & links ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  height: 48px; padding: 0 var(--s-5);
+  border-radius: var(--r-pill);
+  font-size: 15px; font-weight: 500; letter-spacing: -0.01em;
+  transition: transform 0.3s var(--ease), background-color 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+.btn--ink { background: var(--ink); color: var(--on-ink); }
+.btn--ink:hover { opacity: 0.86; }
+.btn--ghost { box-shadow: inset 0 0 0 1px var(--line); }
+.btn--ghost:hover { background: var(--bg-2); }
+.btn:active { transform: scale(0.98); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+
+.link-arrow {
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  font-size: 15px; font-weight: 500; color: var(--text);
+}
+.arrow { display: inline-block; transition: transform 0.3s var(--ease); }
+.link-arrow:hover .arrow { transform: translateX(2px); }
+.arrow--out { transform: none; }
+.link-arrow:hover .arrow--out { transform: translate(2px, -2px); }
+
+.tag {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 var(--s-3);
+  border-radius: var(--r-pill); background: var(--bg-2);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--text-2);
+}
+
+/* ---------- Header ----------
+   Brand on the left, the resume's sections in a glass pill (the lens slides to the section
+   on screen), theme and Download PDF on the right. Below 1100px the sections move to a
+   second row that scrolls sideways. */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  padding: 12px 0 8px;
+}
+.site-header::before {
+  content: ""; position: absolute; inset: 0 0 -24px; z-index: -1; pointer-events: none;
+  background: linear-gradient(var(--bg), color-mix(in srgb, var(--bg) 0%, transparent));
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+}
+.header-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); }
+
+.brand { display: inline-flex; align-items: center; gap: var(--s-2); height: 40px; padding: 0 14px 0 6px; border-radius: var(--r-pill); font-weight: 600; letter-spacing: -0.02em; }
+.brand-mark {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--ink); color: var(--on-ink); font-size: 12px; font-weight: 600; letter-spacing: 0;
+}
+.brand small { display: none; margin-left: 2px; font-family: var(--mono); font-size: var(--fs-micro); font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
+@media (min-width: 560px) { .brand small { display: inline; } }
+
+.section-nav { position: relative; order: 3; width: 100%; padding: var(--s-1); border-radius: var(--r-pill); }
+.section-nav ul { position: relative; z-index: 1; display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+.section-nav ul::-webkit-scrollbar { display: none; }
+.section-nav a {
+  display: block; padding: 6px 14px; border-radius: var(--r-pill); white-space: nowrap;
+  font-size: 14px; font-weight: 500; color: var(--text-2); transition: color 0.3s var(--ease);
+}
+.section-nav a:hover, .section-nav a[aria-current] { color: var(--text); }
+.nav-indicator {
+  position: absolute; top: var(--s-1); left: 0; z-index: 0; height: calc(100% - 2 * var(--s-1)); width: 0;
+  border-radius: var(--r-pill); opacity: 0;
+}
+.nav-indicator.is-ready { opacity: 1; }
+@media (min-width: 1100px) {
+  .site-header { padding: 12px 0; }
+  .header-bar { flex-wrap: nowrap; }
+  .section-nav { order: 0; width: auto; }
+  .section-nav ul { overflow: visible; }
+  .section-nav a { padding: 6px 12px; }
+}
+
+.nav-actions { display: flex; align-items: center; gap: var(--s-2); }
+.icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-pill); }
+.icon-btn svg { width: 18px; height: 18px; }
+.theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: block; }
+}
+.btn--sm { height: 40px; padding: 0 var(--s-4); font-size: 14px; }
+.nav-pdf .label-long { display: none; }
+@media (min-width: 560px) { .nav-pdf .label-long { display: inline; } .nav-pdf .label-short { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero { padding: var(--s-8) 0; }
+@media (min-width: 1024px) { .hero { padding: var(--s-9) 0; } }
+.hero .lead { margin-top: var(--s-5); }
+.hero .btn-row { margin-top: var(--s-6); }
+
+/* Hero headline lines rise in on load */
+.rise .line { overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; } /* room for descenders */
+.rise .line > span { display: inline-block; transform: translateY(105%); animation: rise 0.9s var(--ease) forwards; }
+.rise .line:nth-child(2) > span { animation-delay: 0.08s; }
+@keyframes rise { to { transform: translateY(0); } }
+
+/* Platform icons (Android, iOS, web, responsive) stand in for the type words; the words stay for screen readers. */
+.platforms { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); }
+.pf { display: inline-flex; }
+.pf svg { width: 16px; height: 16px; }
+
+/* ---------- Scroll reveal ---------- */
+.js .scroll-reveal {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.js .scroll-reveal.is-visible { opacity: 1; transform: none; }
+.gsap .scroll-reveal { opacity: 1; transform: none; transition: none; } /* GSAP drives these instead */
+
+/* ---------- Resume ---------- */
+.section--tight { padding-top: 0; }
+.resume-sheet {
+  padding: clamp(24px, 5vw, 56px); border-radius: var(--r-card);
+  background: var(--bg); box-shadow: inset 0 0 0 1px var(--line), var(--shadow);
+}
+.resume-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-5); padding-bottom: var(--s-6); border-bottom: 2px solid var(--text); }
+.resume-name { font-size: clamp(30px, 4.5vw, 48px); font-weight: 600; line-height: 1; letter-spacing: -0.035em; }
+.resume-role { margin-top: var(--s-3); font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2); }
+.resume-logo { width: 44px; height: 44px; flex: none; color: var(--text); }
+.resume-grid { display: grid; gap: var(--s-7); padding-top: var(--s-6); }
+@media (min-width: 900px) { .resume-grid { grid-template-columns: 260px 1fr; gap: var(--s-8); } }
+.resume-sheet h3 {
+  display: flex; align-items: baseline; gap: var(--s-2); margin-bottom: var(--s-3);
+  font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3);
+}
+.resume-sheet h3 span { color: var(--text); }
+.resume-aside, .resume-main { display: grid; gap: var(--s-6); align-content: start; }
+.resume-main p { color: var(--text-2); line-height: 1.65; }
+.resume-contact div { padding: var(--s-2) 0; border-bottom: 1px dotted var(--line); }
+.resume-contact dt { font-size: 12px; color: var(--text-3); }
+.resume-contact dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.resume-contact a:hover { text-decoration: underline; }
+.resume-edu { display: grid; gap: var(--s-3); }
+.resume-edu li { display: grid; font-size: 14px; }
+.resume-edu span { color: var(--text-2); }
+.resume-edu time, .job-head time, .resume-awards time { font-family: var(--mono); font-size: 12px; color: var(--text-3); }
+.resume-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.resume-tags li { padding: 4px 10px; border-radius: var(--r-pill); background: var(--bg-2); font-size: 13px; }
+.resume-list { display: grid; gap: 4px; font-size: 14px; }
+.resume-list li::before { content: "▸ "; color: var(--text-3); }
+.resume-muted { font-size: 14px; color: var(--text-2); }
+.resume-jobs { display: grid; gap: var(--s-5); }
+.job-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--s-2); }
+.job-head span { color: var(--text-2); }
+.job-head span::before { content: "· "; }
+.job-head time { margin-left: auto; }
+.resume-jobs ul, .resume-projects { display: grid; gap: 4px; margin-top: var(--s-2); color: var(--text-2); font-size: 15px; }
+.resume-jobs ul li, .resume-projects li { padding-left: 1em; text-indent: -1em; }
+.resume-jobs ul li::before, .resume-projects li::before { content: "▪ "; color: var(--text-3); }
+.resume-projects strong { color: var(--text); font-weight: 600; }
+.resume-awards { display: grid; gap: var(--s-2); font-size: 15px; }
+.resume-awards li { display: grid; grid-template-columns: 48px 1fr; gap: var(--s-3); padding-bottom: var(--s-2); border-bottom: 1px dotted var(--line); }
+
+/* Paper is always white, whatever the site theme: it's a document. */
+.resume-paper {
+  --bg: #fff; --bg-2: #f1f1f2; --text: #111; --text-2: #45454a; --text-3: #7a7a80; --line: rgba(0, 0, 0, 0.12);
+  width: 820px; padding: 56px; border-radius: 0; background: #fff; color: var(--text); box-shadow: none;
+}
+.resume-paper .resume-name { font-size: 44px; }
+.resume-paper .resume-grid { grid-template-columns: 230px 1fr; gap: 44px; }
+
+.print-root { display: none; }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  html.print-resume body > *:not(.print-root) { display: none !important; }
+  html.print-resume .print-root { display: block; }
+  html, body { background: #fff !important; color: #000; }
+  .print-root .resume-paper { width: auto; padding: 0; transform: none; }
+  .print-root .resume-grid { grid-template-columns: 200px 1fr; gap: 28px; }
+  .print-root a { text-decoration: none; color: #000; }
+  .print-root .resume-jobs li, .print-root .resume-awards li { break-inside: avoid; }
+}
+
+/* ---------- Logo cover: first-visit loader and page transition ---------- */
+.shutter {
+  position: fixed; inset: 0; z-index: 250; pointer-events: none;
+  display: grid; place-items: center; align-content: center; gap: var(--s-5);
+  background: var(--ink); color: var(--on-ink);
+  clip-path: inset(100% 0 0 0); /* hidden below the fold */
+}
+/* The logo itself is the glass reveal (js/glass-reveal.js), drawn on a canvas inside the cover.
+   The still mark below shows only where that can't run (no WebGL2, reduced motion). */
+.shutter-logo { display: none; width: 64px; height: 64px; }
+.shutter-logo path { fill: currentColor; }
+.shutter.no-glass .shutter-logo { display: block; }
+
+/* Refresh / first visit: a solid cover, opened by the logo flying into the header (or a wipe).
+   It opens by itself after 2.5s (6s on first visit, below) if JS never runs. */
+.is-covered .shutter { pointer-events: auto; clip-path: inset(0); animation: cover-out 0.6s var(--ease) 2.5s forwards; }
+.is-opening .shutter { clip-path: inset(0); animation: cover-out 0.65s var(--ease) forwards; }
+
+/* Moving between pages: no sliding panel. The page blurs and softly lightens (light mode) or
+   darkens (dark mode); the new page arrives under the same veil, the glass logo plays on it,
+   then the veil melts away. */
+.is-closing .shutter, .is-covered:not(.is-first) .shutter, .is-veil .shutter {
+  pointer-events: auto; clip-path: none;
+  background: color-mix(in srgb, var(--bg) 58%, transparent); color: var(--text);
+  -webkit-backdrop-filter: blur(22px) saturate(115%); backdrop-filter: blur(22px) saturate(115%);
+}
+.is-closing .shutter { animation: veil-in 0.45s var(--ease) forwards; }
+.is-covered:not(.is-first) .shutter { opacity: 1; animation: veil-out 0.5s var(--ease) 2.5s forwards; }
+.is-veil.is-opening .shutter { pointer-events: none; animation: veil-out 0.6s var(--ease) forwards; }
+@keyframes veil-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes veil-out { from { opacity: 1; } to { opacity: 0; } }
+
+@keyframes cover-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes cover-out { from { clip-path: inset(0); } to { clip-path: inset(0 0 100% 0); } }
+@keyframes breathe { from { opacity: 0.55; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .js .scroll-reveal { opacity: 1; transform: none; }
+  .rise .line > span { transform: none; animation: none; }
+  .marquee-track { animation: none !important; }
+  .id-swing { transform: none !important; }
+  .shutter { clip-path: none !important; opacity: 0; animation: none !important; transition: opacity 150ms linear !important; }
+  .is-closing .shutter, .is-covered .shutter { opacity: 1; }
+  .is-opening .shutter { opacity: 0; }
+}
+
+/* ==========================================================================
+   Liquid glass
+   One material for every floating control and surface: a translucent tint
+   over a blurred, saturated backdrop, a bright specular rim on the top edge,
+   a softer bounce light on the bottom, and a sheen that follows the pointer
+   (--gx / --gy, set in site.js). Ink controls use a tinted version.
+   ========================================================================== */
+:root {
+  --glass-tint: rgba(255, 255, 255, 0.46);
+  --glass-tint-strong: rgba(255, 255, 255, 0.7);
+  --glass-rim: rgba(255, 255, 255, 0.95);
+  --glass-bounce: rgba(255, 255, 255, 0.35);
+  --glass-edge: rgba(0, 0, 0, 0.07);
+  --glass-sheen: rgba(255, 255, 255, 0.55);
+  --glass-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.22), 0 2px 6px -2px rgba(0, 0, 0, 0.08);
+  --glass-filter: blur(14px) saturate(190%) brightness(1.04);
+  --ink-glass: color-mix(in srgb, var(--ink) 84%, transparent);
+  --ink-rim: rgba(255, 255, 255, 0.35);
+}
+[data-theme="dark"] {
+  --glass-tint: rgba(44, 44, 48, 0.4);
+  --glass-tint-strong: rgba(36, 36, 40, 0.66);
+  --glass-rim: rgba(255, 255, 255, 0.26);
+  --glass-bounce: rgba(255, 255, 255, 0.08);
+  --glass-edge: rgba(255, 255, 255, 0.09);
+  --glass-sheen: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.7), 0 2px 6px -2px rgba(0, 0, 0, 0.5);
+  --glass-filter: blur(14px) saturate(160%) brightness(0.92);
+  --ink-rim: rgba(255, 255, 255, 0.9);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --glass-tint: rgba(44, 44, 48, 0.4);
+    --glass-tint-strong: rgba(36, 36, 40, 0.66);
+    --glass-rim: rgba(255, 255, 255, 0.26);
+    --glass-bounce: rgba(255, 255, 255, 0.08);
+    --glass-edge: rgba(255, 255, 255, 0.09);
+    --glass-sheen: rgba(255, 255, 255, 0.14);
+    --glass-shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.7), 0 2px 6px -2px rgba(0, 0, 0, 0.5);
+    --glass-filter: blur(14px) saturate(160%) brightness(0.92);
+    --ink-rim: rgba(255, 255, 255, 0.9);
+  }
+}
+
+/* The material */
+.glass,
+.nav-pill, .icon-btn, .btn--ghost, .tag, .filter button, .cover-cta, .desk-btn,
+.paper-close, .paper-hint, .desk-tags li, .rate-close, .avatar-stack span {
+  background:
+    radial-gradient(120% 120% at var(--gx, 30%) var(--gy, 0%), var(--glass-sheen), transparent 55%),
+    linear-gradient(var(--glass-tint), var(--glass-tint));
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-rim),
+    inset 0 -1px 1px var(--glass-bounce),
+    inset 0 0 0 1px var(--glass-edge),
+    var(--glass-shadow);
+  color: var(--text);
+}
+/* Tinted glass for ink (primary) controls */
+.btn--ink, .nav-book, .badge-client, .filter button[aria-pressed="true"] {
+  background:
+    radial-gradient(120% 140% at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, 0.22), transparent 55%),
+    linear-gradient(var(--ink-glass), var(--ink-glass));
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow:
+    inset 0 1px 0.5px var(--ink-rim),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+    0 10px 24px -10px rgba(0, 0, 0, 0.45);
+  color: var(--on-ink);
+}
+/* Larger surfaces: a thicker, more opaque pane */
+.glass--strong, .rate-dialog, .cta-card {
+  background:
+    radial-gradient(90% 120% at var(--gx, 20%) var(--gy, 0%), var(--glass-sheen), transparent 60%),
+    linear-gradient(var(--glass-tint-strong), var(--glass-tint-strong));
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-rim),
+    inset 0 -1px 1px var(--glass-bounce),
+    inset 0 0 0 1px var(--glass-edge),
+    0 30px 70px -30px rgba(0, 0, 0, 0.35);
+  border-color: transparent;
+}
+
+/* Glass responds like a liquid: it swells slightly under the pointer and presses in. */
+.btn, .icon-btn, .tag, .filter button, .desk-btn, .paper-close, .cover-cta {
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 0.4s var(--ease), background 0.4s var(--ease), opacity 0.3s var(--ease), color 0.3s var(--ease);
+}
+.btn:hover, .icon-btn:hover, .filter button:hover, .desk-btn:hover, .paper-close:hover { transform: scale(1.04); opacity: 1; }
+.btn:active, .icon-btn:active, .filter button:active, .desk-btn:active, .paper-close:active { transform: scale(0.96); }
+/* Earlier hover rules set flat fills; keep the glass and just brighten its sheen. */
+.btn--ghost:hover, .icon-btn:hover, .desk-btn:hover, .paper-close:hover, .rate-close:hover, .card-cover .tag {
+  background:
+    radial-gradient(120% 120% at var(--gx, 30%) var(--gy, 0%), var(--glass-sheen), transparent 55%),
+    linear-gradient(var(--glass-tint), var(--glass-tint));
+}
+.btn--ghost:hover, .icon-btn:hover, .desk-btn:hover, .paper-close:hover, .rate-close:hover { --glass-sheen: rgba(255, 255, 255, 0.85); }
+[data-theme="dark"] :is(.btn--ghost, .icon-btn, .desk-btn, .paper-close, .rate-close):hover { --glass-sheen: rgba(255, 255, 255, 0.24); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.btn--ghost, .icon-btn, .desk-btn, .paper-close, .rate-close):hover { --glass-sheen: rgba(255, 255, 255, 0.24); } }
+
+/* Nav: the active link is a brighter lens of glass sliding inside the pill. */
+.nav-indicator {
+  background:
+    radial-gradient(120% 120% at 50% 0%, var(--glass-sheen), transparent 60%),
+    linear-gradient(var(--glass-tint-strong), var(--glass-tint-strong));
+  box-shadow: inset 0 1px 0.5px var(--glass-rim), inset 0 0 0 1px var(--glass-edge), 0 4px 14px -4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.55s cubic-bezier(0.3, 1.35, 0.5, 1), width 0.55s cubic-bezier(0.3, 1.35, 0.5, 1), opacity 0.3s var(--ease);
+}
+[data-theme="dark"] .nav-indicator { background: radial-gradient(120% 120% at 50% 0%, rgba(255,255,255,0.18), transparent 60%), linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.1)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nav-indicator { background: radial-gradient(120% 120% at 50% 0%, rgba(255,255,255,0.18), transparent 60%), linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.1)); } }
+
+/* Header: no solid bar. Controls float as glass; a soft fade keeps them legible over content. */
+.site-header::before {
+  border-bottom: 0;
+  background: linear-gradient(var(--bg), color-mix(in srgb, var(--bg) 0%, transparent));
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent);
+  height: calc(var(--nav-h) + 24px);
+}
+
+/* Mobile menu: a full-screen sheet of frosted glass */
+@media (max-width: 767px) {
+  .nav-pill {
+    background: var(--glass-tint-strong);
+    -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%);
+    box-shadow: none;
+  }
+}
+
+/* The brand floats as a glass capsule too, so it stays readable over photos. */
+.site-header .brand {
+  height: 40px; padding: 0 14px 0 10px; border-radius: var(--r-pill);
+  background: radial-gradient(120% 120% at var(--gx, 30%) var(--gy, 0%), var(--glass-sheen), transparent 55%), linear-gradient(var(--glass-tint), var(--glass-tint));
+  -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter);
+  box-shadow: inset 0 1px 0.5px var(--glass-rim), inset 0 -1px 1px var(--glass-bounce), inset 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+}
+.site-header .brand .logo { width: 22px; height: 22px; }
+
+/* Chips sitting on photos keep their glass, with readable text */
+.card-cover .tag { color: var(--text); }
+.cover-cta { color: var(--text); }
+.desk-tags li { color: var(--text-2); }
+.avatar-stack span { color: var(--text); }
+
+@media (prefers-reduced-transparency: reduce) {
+  :root, [data-theme="dark"] { --glass-tint: var(--bg); --glass-tint-strong: var(--bg); --glass-filter: none; }
+}
+
+/* ==========================================================================
+   Work: curved 3D gallery (gallery view) + list view + project page
+   Sizes in the gallery use one design unit (--u) drawn on a 1440 × 900 frame.
+   ========================================================================== */
+.wg, .wg-toggle { display: none; }
+html.wg-on, html.wg-on body { height: 100%; overflow: hidden; }
+.js .wg-toggle { display: flex; }
+.wg-toggle[hidden] { display: none !important; }
+html.wg-on .wg { display: block; }
+html.wg-on .wg-list, html.wg-on .cta, html.wg-on .site-footer { display: none; }
+.wg {
+  --u: min(100vw / 1440, 100vh / 900);
+  position: fixed; inset: 0; z-index: 5; overflow: hidden;
+  touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+  background: var(--bg);
+}
+.wg.is-dragging { cursor: grabbing; }
+.wg.is-over { cursor: pointer; }
+.wg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.wg-veil { position: absolute; inset: 0; background: var(--bg); transition: opacity 0.9s ease-out; pointer-events: none; }
+.wg.is-ready .wg-veil { opacity: 0; }
+.wg-ui { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+/* The floor is dark gray: fade it into the page colour behind the bottom text so the text stays readable */
+.wg-ui::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; pointer-events: none;
+  background: linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 38%, transparent 100%);
+}
+/* The ceiling is dark gray: fade it out behind the glass nav bar too */
+.wg-ui::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 120px; pointer-events: none;
+  background: linear-gradient(to bottom, var(--bg) 0%, color-mix(in srgb, var(--bg) 75%, transparent) 45%, transparent 100%);
+}
+.wg-ui > * { pointer-events: auto; }
+.wg-ui .wg-hint, .wg-ui .wg-kicker, .wg-ui .wg-title { pointer-events: none; }
+
+/* Text lines rise out of a mask when the gallery opens */
+.wg-mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
+.wg-mask > span { display: inline-block; }
+.wg.is-ready .wg-mask > span { animation: wg-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.wg.is-ready .wg-hint .wg-mask:nth-child(1) > span { animation-delay: 0.25s; }
+.wg.is-ready .wg-hint .wg-mask:nth-child(2) > span { animation-delay: 0.31s; }
+.wg.is-ready .wg-kicker .wg-mask > span { animation-delay: 0.37s; }
+.wg.is-ready .wg-title .wg-mask > span { animation-delay: 0.43s; }
+.wg.is-ready .wg-enter .wg-mask > span { animation-delay: 0.49s; }
+@keyframes wg-rise { from { transform: translateY(105%); } }
+
+.wg-arrows { position: absolute; left: calc(27 * var(--u)); top: 40%; display: flex; flex-direction: column; gap: calc(10 * var(--u)); }
+.wg-arrow { display: grid; place-items: center; width: max(44px, calc(50 * var(--u))); height: max(44px, calc(50 * var(--u))); border-radius: 50%; }
+.wg-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wg-arrow:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+.wg-hint {
+  position: absolute; right: calc(27 * var(--u)); bottom: calc(229 * var(--u)); text-align: right;
+  font-family: var(--mono); font-size: max(11px, calc(10 * var(--u))); letter-spacing: 0.12em; line-height: 1.65; text-transform: uppercase; color: var(--text-2);
+}
+
+.wg-caption {
+  position: absolute; left: calc(25 * var(--u)); right: calc(25 * var(--u)); bottom: calc(30 * var(--u));
+  display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: calc(28 * var(--u));
+}
+.wg-kicker { flex-basis: 100%; margin: 0 0 calc(10 * var(--u)) calc(4 * var(--u)); font-family: var(--mono); font-size: max(11px, calc(11.5 * var(--u))); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2); }
+.wg-title { font-size: calc(170 * var(--u)); font-weight: 600; letter-spacing: -0.055em; line-height: 0.86; white-space: nowrap; color: var(--text); }
+.wg-title em { font-style: normal; color: var(--text-3); }
+.wg-enter {
+  margin-bottom: calc(14 * var(--u)); min-height: 24px; padding: 0 0 calc(3 * var(--u));
+  font-family: var(--mono); font-size: max(11px, calc(11 * var(--u))); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text); border-bottom: 1px solid currentColor;
+}
+.wg-enter:hover { opacity: 0.7; }
+
+.wg-pill {
+  position: fixed; left: 0; top: 0; z-index: 6; transform: translate(-50%, -150%); pointer-events: none;
+  padding: 8px 14px; border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--ink) 86%, transparent); color: var(--on-ink);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  opacity: 0; transition: opacity 0.12s;
+}
+.wg-pill.is-on { opacity: 1; }
+
+/* Gallery / List toggle: floats bottom-right in both views */
+.wg-toggle {
+  position: fixed; z-index: 50; right: calc(29 * min(100vw / 1440, 100vh / 900)); bottom: calc(174 * min(100vw / 1440, 100vh / 900));
+  gap: 2px; padding: 3px; border-radius: var(--r-pill);
+}
+html:not(.wg-on) .wg-toggle { bottom: 24px; right: 24px; }
+.wg-toggle button {
+  min-height: max(28px, calc(24 * min(100vw / 1440, 100vh / 900))); padding: 0 14px; border-radius: var(--r-pill);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
+}
+.wg-toggle button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.wg-toggle button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (max-width: 767px) { .wg-toggle button { min-height: 40px; } } /* phone tap target */
+html.wp-open .wg-toggle { opacity: 0; visibility: hidden; }
+
+/* List view */
+.wg-list { padding-top: var(--s-8); }
+
+/* Small screens (same query the script uses) */
+@media (max-width: 819px), (orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 500px) {
+  .wg { --u: 1px; }
+  .wg-hint { top: 70px; left: 16px; right: 16px; bottom: auto; text-align: left; font-size: 11px; }
+  .wg-caption { left: 14px; right: 14px; bottom: 96px; column-gap: 0; }
+  .wg-title { font-size: min(21vw, 17vh); white-space: normal; line-height: 0.86; }
+  .wg-title { flex-basis: 100%; }
+  .wg-enter { flex: 0 0 auto; margin: 14px 0 0; }
+  .wg-arrows { top: auto; left: 16px; bottom: 24px; flex-direction: row; }
+  .wg-toggle, html:not(.wg-on) .wg-toggle { right: 16px; bottom: 28px; }
+  .wg.is-focus .wg-pill { opacity: 1; left: 50% !important; top: 70% !important; transform: translate(-50%, -50%); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .wg-title { font-size: min(12vw, 24vh); white-space: nowrap; }
+  .wg-caption { bottom: 16px; }
+  .wg-hint { display: none; }
+  .wg-arrows { left: auto; right: 16px; bottom: 16px; }
+  .wg-toggle { top: 64px; bottom: auto; }
+}
+
+/* Project page (opens over the gallery or the list) */
+.wp {
+  position: fixed; inset: 0; z-index: 90; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg); color: var(--text);
+  padding-top: calc(var(--nav-h) + var(--s-3));
+  opacity: 0; transition: opacity 0.3s var(--ease);
+}
+.wp[hidden] { display: none; }
+.wp.is-on { opacity: 1; }
+html.wp-open { overflow: hidden; }
+.wp-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding-top: var(--s-3); padding-bottom: var(--s-6); }
+.wp-count { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--text-3); }
+.wp-grid { display: grid; gap: var(--s-7); align-items: start; }
+@media (min-width: 960px) { .wp-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s-9); } }
+.wp-media { position: relative; }
+@media (min-width: 960px) { .wp-media { position: sticky; top: calc(var(--nav-h) + var(--s-6)); } }
+.wp-frame {
+  padding: 14px; border-radius: var(--r-card); background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -36px rgba(0, 0, 0, 0.4);
+}
+.wp-frame img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: calc(var(--r-card) - 14px); }
+.wp-flyer { position: fixed; z-index: 95; object-fit: cover; border-radius: calc(var(--r-md) - 6px); transform-origin: 0 0; pointer-events: none; }
+.wp-info > *, .wp-more { opacity: 0; transform: translateY(12px); transition: opacity 0.5s var(--ease), transform 0.6s var(--ease); }
+.wp.is-detailed .wp-info > *, .wp.is-detailed .wp-more { opacity: 1; transform: none; }
+.wp.is-detailed .wp-info > :nth-child(2) { transition-delay: 0.05s; }
+.wp.is-detailed .wp-info > :nth-child(3) { transition-delay: 0.1s; }
+.wp.is-detailed .wp-info > :nth-child(4) { transition-delay: 0.15s; }
+.wp.is-detailed .wp-info > :nth-child(5) { transition-delay: 0.2s; }
+.wp-title { margin-top: var(--s-3); font-size: clamp(40px, 5.6vw, 80px); font-weight: 600; letter-spacing: -0.045em; line-height: 0.95; }
+.wp-desc { margin-top: var(--s-5); max-width: 40ch; font-size: 18px; line-height: 1.55; color: var(--text-2); }
+.wp-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: var(--s-7) 0; border-top: 1px solid var(--line); }
+.wp-facts div { padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+.wp-facts dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
+.wp-facts dd { margin: var(--s-1) 0 0; font-size: 15px; }
+.wp-more { margin-top: var(--s-9); padding: var(--s-8) 0 var(--s-9); background: var(--bg-2); }
+.wp-more-title { font-size: clamp(26px, 3vw, 38px); font-weight: 600; letter-spacing: -0.03em; margin-bottom: var(--s-6); }
+.wp-more-grid { display: grid; gap: var(--s-5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 960px) { .wp-more-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.wp-card { display: grid; gap: 6px; text-align: left; color: var(--text); }
+.wp-card-img { display: block; padding: 8px; border-radius: var(--r-md); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s var(--ease); }
+.wp-card-img img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: calc(var(--r-md) - 6px); }
+.wp-card:hover .wp-card-img { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--line), var(--shadow); }
+.wp-card-title { margin-top: var(--s-2); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.wp-card-meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--text-3); }
+.wp-card:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: var(--r-md); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wg.is-ready .wg-mask > span { animation: none; }
+  .wg-veil, .wp, .wp-info > *, .wp-more { transition: none; }
+}
+/* While a print is in focus the headline steps back so the label can be read */
+.wg-caption { transition: opacity 0.5s var(--ease), transform 0.6s var(--ease); }
+.wg.is-focus .wg-caption { opacity: 0; transform: translateY(16px); pointer-events: none; }
+.wg:focus { outline: none; }
+
+/* ==========================================================================
+   Liquid-metal buttons (js/liquid-metal.js): an animated metal rim round a
+   black pill. Ghost buttons keep the rim with a light fill so they stay secondary.
+   ========================================================================== */
+.btn.lm {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none;
+  color: #ececf0; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.3), 0 36px 14px 0 rgba(0, 0, 0, 0.02), 0 20px 12px 0 rgba(0, 0, 0, 0.08),
+    0 9px 9px 0 rgba(0, 0, 0, 0.12), 0 2px 5px 0 rgba(0, 0, 0, 0.15);
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s var(--ease);
+}
+.btn.lm:hover {
+  transform: none; opacity: 1; background: transparent;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4), 0 12px 6px 0 rgba(0, 0, 0, 0.05), 0 8px 5px 0 rgba(0, 0, 0, 0.1),
+    0 4px 4px 0 rgba(0, 0, 0, 0.15), 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+}
+.btn.lm:active { transform: translateY(1px) scale(0.98); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 1px 2px 0 rgba(0, 0, 0, 0.3); }
+/* The metal: CSS stand-in until (or unless) the shader draws over it */
+.lm-shader {
+  position: absolute; inset: 0; z-index: -2; border-radius: inherit; overflow: hidden; pointer-events: none;
+  background: conic-gradient(from 200deg at 50% 50%, #f6f6f8, #8b8b92, #fefefe, #5c5c63, #e6e6eb, #9c9ca3, #f6f6f8);
+}
+.lm-shader canvas { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; display: block !important; border-radius: inherit; }
+/* The pill inside the rim */
+.btn.lm::before {
+  content: ""; position: absolute; inset: 2px; z-index: -1; border-radius: inherit;
+  background: linear-gradient(180deg, #202020 0%, #000000 100%);
+  transition: box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn--lg.lm::before { border-radius: calc(var(--r-sm) - 2px); }
+.btn.lm:active::before { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(0, 0, 0, 0.3); }
+.btn.lm.btn--ghost, .btn.lm.btn--ghost:hover { color: var(--text); text-shadow: none; }
+.btn.lm.btn--ghost::before { background: linear-gradient(180deg, #ffffff 0%, #ededf0 100%); }
+[data-theme="dark"] .btn.lm.btn--ghost::before { background: linear-gradient(180deg, #2a2a2e 0%, #121214 100%); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.lm.btn--ghost::before { background: linear-gradient(180deg, #2a2a2e 0%, #121214 100%); } }
+.btn.lm:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+.btn[hidden] { display: none !important; }
+.lm-ripple {
+  position: absolute; z-index: 0; width: 20px; height: 20px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%);
+  animation: lm-ripple 0.6s ease-out forwards;
+}
+@keyframes lm-ripple { 0% { transform: translate(-50%, -50%) scale(0); opacity: 0.6; } 100% { transform: translate(-50%, -50%) scale(4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .btn.lm, .btn.lm:active { transition: none; transform: none; } }
+
+/* A refresh or first visit plays the full glass reveal: the no-JS auto-open waits for it. */
+.is-first .shutter { animation-delay: 6s; }
+/* The mark gliding from the cover into the header logo; the cover fades out behind it. */
+.logo-flyer { position: fixed; z-index: 260; margin: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+.is-flying .shutter { clip-path: inset(0); pointer-events: none; animation: cover-fade 0.75s var(--ease) 0.12s forwards; }
+@keyframes cover-fade { to { opacity: 0; } }
+
+/* ==========================================================================
+   About: "My toolkit" — glass folders. They assemble as they scroll in, lean toward the
+   pointer, and open to fan their tools out above them (js/toolkit.js).
+   ========================================================================== */
+/* A dotted desk behind the folders, fading out at the top and bottom of the section */
+.toolkit { position: relative; isolation: isolate; }
+.toolkit::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  color: var(--text); opacity: 0.13;
+  background-image: radial-gradient(currentColor 1.1px, transparent 1.4px); background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+.toolkit-hint { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+.tk-grid {
+  list-style: none; margin: 0; padding: 70px 0 0; /* room for the first row's fan; later fans float over the row above */
+  display: grid; gap: var(--s-7) var(--s-5); grid-template-columns: minmax(0, 1fr);
+}
+/* One column: smaller folders and a taller gap, so an open fan sits in the gap instead of over the folder above. */
+@media (max-width: 699px) { .tk-grid { row-gap: 110px; max-width: 340px; margin-inline: auto; } }
+@media (min-width: 700px) { .tk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .tk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.tk-folder { position: relative; perspective: 900px; }
+.tk-folder.is-open { z-index: 5; }
+.tk-btn {
+  --rx: 0deg; --ry: 0deg;
+  position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; text-align: left;
+  color: var(--text); transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tk-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 6px; border-radius: var(--r-card); }
+
+/* Back of the folder, with its tab */
+.tk-folder { --art: none; }
+/* The back holds a generated print (js/folder-art.js, set as --art). The picture covers the tab
+   and the body as one: the body shows its lower 100/115, the tab its top-left corner. */
+.tk-back {
+  position: absolute; inset: 12% 0 0; border-radius: 4px 20px 20px 20px;
+  background:
+    var(--art) left bottom / 100% 115% no-repeat,
+    linear-gradient(180deg, color-mix(in srgb, var(--text) 13%, var(--bg-2)), color-mix(in srgb, var(--text) 6%, var(--bg-2)));
+  box-shadow: 0 24px 40px -28px rgba(0, 0, 0, 0.45);
+}
+:root[data-theme="dark"] .tk-back { filter: brightness(0.82) saturate(0.9); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tk-back { filter: brightness(0.82) saturate(0.9); } }
+.tk-back::before {
+  content: ""; position: absolute; left: 0; bottom: 100%; width: 42%; height: 15%;
+  border-radius: 14px 18px 0 0;
+  background:
+    var(--art) 0 0 / 238.1% 766.7% no-repeat,
+    color-mix(in srgb, var(--text) 13%, var(--bg-2));
+  clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%);
+}
+
+/* Tool tiles: app-icon squares in brand colours, standing in the folder's pocket. Their tops show
+   above the glass at rest; they lift and spread on hover, and fan up out of the folder when it's open. */
+.tk-tiles { position: absolute; inset: 0; pointer-events: none; }
+.tk-tile {
+  --o: calc(var(--i) - (var(--n) - 1) / 2);            /* -2 … 2: place in the row */
+  --abs: max(var(--o), -1 * var(--o));
+  --step: min(16%, calc(52% / max(var(--n) - 1, 1)));
+  position: absolute; top: 15%; left: calc(35% + var(--o) * var(--step)); width: 30%; aspect-ratio: 1;
+  z-index: var(--i); border-radius: 24%; background: var(--tile);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 14px 26px -14px rgba(0, 0, 0, 0.6);
+  transform: translateY(calc(var(--abs) * 5%)) rotate(calc(var(--o) * 7deg));
+  transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+  transition-delay: calc(var(--i) * 30ms);
+}
+.tk-tile i, .tk-mini i {
+  position: absolute; inset: 22%; background: var(--ink);
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+.tk-btn:hover .tk-tile { transform: translate(calc(var(--o) * 8%), calc(-16% + var(--abs) * 5%)) rotate(calc(var(--o) * 9deg)); }
+.tk-folder.is-open .tk-tile {
+  transform: translate(calc(var(--o) * 30%), calc(-70% + var(--abs) * 10%)) rotate(calc(var(--o) * 11deg));
+  transition-delay: calc(var(--i) * 45ms);
+}
+
+/* The glass front pane: it tips forward as the folder opens */
+.tk-front {
+  position: absolute; inset: 38% 0 0; z-index: 10; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px;
+  padding: 18px 18px 14px; border-radius: var(--r-md);
+  background:
+    radial-gradient(120% 120% at var(--gx, 25%) var(--gy, 0%), var(--glass-sheen), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 16%, transparent), color-mix(in srgb, var(--bg) 52%, transparent) 42%, color-mix(in srgb, var(--bg) 92%, transparent));
+  -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: inset 0 1px 0.5px var(--glass-rim), inset 0 -1px 1px var(--glass-bounce), inset 0 0 0 1px var(--glass-edge), 0 18px 36px -24px rgba(0, 0, 0, 0.45);
+  transform-origin: 50% 100%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tk-name { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.tk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tk-chip {
+  padding: 3px 10px; border-radius: var(--r-pill); font-size: var(--fs-label); line-height: 1.4; color: var(--text-2);
+  background: color-mix(in srgb, var(--bg) 62%, transparent); box-shadow: inset 0 0 0 1px var(--line);
+}
+.tk-dock {
+  margin-top: auto; align-self: flex-end; display: flex; gap: 5px; padding: 5px; border-radius: 12px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line), 0 8px 16px -10px rgba(0, 0, 0, 0.45);
+}
+.tk-mini { position: relative; width: 22px; height: 22px; border-radius: 7px; background: var(--tile); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+
+.tk-btn:hover .tk-front { transform: rotateX(-12deg); }
+.tk-folder.is-open .tk-front { transform: rotateX(-26deg); }
+
+/* Assemble on scroll: the back lands, the tiles drop in, then the glass front settles */
+.js .tk-folder:not(.is-in) .tk-back { opacity: 0; transform: translateY(26px); }
+.js .tk-folder:not(.is-in) .tk-tiles { opacity: 0; transform: translateY(-40px); }
+.js .tk-folder:not(.is-in) .tk-front { opacity: 0; transform: translateY(30px) rotateX(-50deg); }
+.tk-back, .tk-tiles { transition: opacity 0.6s var(--ease), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tk-folder.is-in .tk-back { transition-delay: calc(var(--d) * 90ms); }
+.tk-folder.is-in .tk-tiles { transition-delay: calc(var(--d) * 90ms + 120ms); }
+.tk-folder.is-in .tk-front { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s var(--ease); }
+.tk-folder.is-in:not(.is-settled) .tk-front { transition-delay: calc(var(--d) * 90ms + 240ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-btn, .tk-front, .tk-tile { transition: none !important; }
+  .tk-btn { transform: none; }
+}
+
+/* ==========================================================================
+   About: achievements in a frosted plastic folder (js/lookbook.js, a port of "Frosted Folder
+   Lookbook" by Kedhareswer Naidu, 21st.dev, MIT). Without JS the timeline list shows; with it,
+   the list becomes the screen-reader text and the folder shows. The stage has no box of its own:
+   it sits on the page background in both themes.
+   ========================================================================== */
+.awards { overflow-x: clip; }
+.ffl-root, .ffl-caption { display: none; }
+.has-lookbook .ffl-root { display: block; }
+.has-lookbook .ffl-caption { display: block; }
+.has-lookbook .timeline { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.js:not(:has(.has-lookbook)) .lookbook-hint { display: none; }
+
+.ffl-root {
+  --ffl-tint: #62c8d4; --ffl-paper: #f3f7f9;
+  position: relative; width: 100%; height: min(820px, max(600px, 90vh)); min-height: 560px;
+  color: #dff3f6; -webkit-font-smoothing: antialiased; isolation: isolate;
+  user-select: none; -webkit-user-select: none;
+}
+@media (max-width: 699px) { .ffl-root { height: min(760px, max(620px, 92svh)); } }
+.ffl-root img { max-width: none; }
+.ffl-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(52% 46% at 50% 47%, color-mix(in srgb, var(--ffl-tint) 13%, transparent), transparent 72%); }
+.ffl-rig { position: absolute; inset: 0; perspective: 1900px; visibility: hidden; }
+.ffl-shell { position: absolute; left: 0; top: 0; perspective: 2600px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ffl-back { position: absolute; inset: 0; z-index: 1; border-radius: 3px 11px 11px 3px; background: linear-gradient(180deg, color-mix(in srgb, var(--ffl-tint) 46%, #06222b), #082a35 34%, #061d27 70%, color-mix(in srgb, var(--ffl-tint) 52%, #06222b)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ffl-tint) 46%, transparent), 0 40px 80px -30px rgba(0, 0, 0, .55); }
+.ffl-tab { position: absolute; z-index: 1; left: 100%; top: 52%; width: 3.6%; height: 25%; margin-left: -1px; border-radius: 0 7px 7px 0; background: linear-gradient(180deg, color-mix(in srgb, var(--ffl-tint) 62%, #06222b), color-mix(in srgb, var(--ffl-tint) 36%, #06222b)); box-shadow: inset -1px 0 0 color-mix(in srgb, var(--ffl-tint) 70%, #fff); }
+.ffl-paper { position: absolute; z-index: 1; border-radius: 2px; background: linear-gradient(180deg, #e2ebef, #d3dfe5); box-shadow: 0 0 0 1px rgba(10, 40, 50, .12), 0 6px 16px -8px rgba(0, 0, 0, .5); }
+.ffl-ruled::after { content: ''; position: absolute; inset: 9% 11% 12%; background: repeating-linear-gradient(180deg, transparent 0 3.2%, rgba(30, 70, 84, .11) 3.2% 3.5%); }
+.ffl-sheet { position: absolute; left: 0; top: 0; z-index: 2; padding: 0; margin: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.ffl-root:not(.ffl-open) .ffl-sheet { pointer-events: none; }
+.ffl-sheet:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 3px; }
+.ffl-in { position: absolute; inset: 0; display: flex; flex-direction: column; padding: var(--ffl-m); background: var(--ffl-paper); border-radius: 2px; box-shadow: 0 0 0 1px rgba(10, 40, 50, .16), 0 10px 24px -10px rgba(0, 0, 0, .5); transition: transform .38s cubic-bezier(.2, .8, .2, 1), box-shadow .38s; }
+.ffl-photo { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; background: #0c2a33; }
+.ffl-photo img, .ffl-photo .ffl-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ffl-cap { flex: none; display: grid; grid-template-columns: 1fr auto; column-gap: 8px; row-gap: 3px; align-items: baseline; padding-top: var(--ffl-m); color: #10242b; font-size: var(--ffl-c); line-height: 1.25; }
+.ffl-name { font-weight: 600; letter-spacing: -.005em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em; }
+.ffl-code { font-family: var(--mono); font-size: .74em; letter-spacing: .08em; text-transform: uppercase; color: #5d7077; white-space: nowrap; }
+.ffl-det { grid-column: 1 / -1; font-size: .86em; color: #5d7077; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 699px) { .ffl-cap { grid-template-columns: 1fr; } .ffl-code { order: -1; } }
+.ffl-open .ffl-sheet:hover .ffl-in, .ffl-open .ffl-sheet.is-chosen .ffl-in { transform: translateY(-8px); box-shadow: 0 0 0 1px rgba(10, 40, 50, .14), 0 26px 44px -14px rgba(0, 0, 0, .55); }
+.ffl-open .ffl-sheet.is-chosen .ffl-in { box-shadow: 0 0 0 2px var(--ffl-tint), 0 26px 44px -14px rgba(0, 0, 0, .55); }
+.ffl-cover { position: absolute; z-index: 3; top: 0; bottom: 0; right: 0; border-radius: 2px 11px 11px 2px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ffl-tint) 30%, transparent), transparent 9%, transparent 93%, color-mix(in srgb, var(--ffl-tint) 26%, transparent)),
+    linear-gradient(180deg, color-mix(in srgb, var(--ffl-tint) 50%, rgba(8, 44, 56, .5)), rgba(7, 42, 54, .93) 18%, rgba(4, 24, 36, .97) 56%, rgba(5, 36, 48, .93) 80%, color-mix(in srgb, var(--ffl-tint) 60%, rgba(5, 34, 45, .7)));
+  -webkit-backdrop-filter: blur(7px) saturate(1.15); backdrop-filter: blur(7px) saturate(1.15);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ffl-tint) 62%, transparent), inset 0 0 46px color-mix(in srgb, var(--ffl-tint) 20%, transparent); }
+.ffl-cover::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); opacity: .11; mix-blend-mode: overlay; pointer-events: none; }
+.ffl-sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(100deg, transparent 22%, rgba(226, 252, 255, var(--ffl-fl, 0)) 50%, transparent 78%), radial-gradient(60% 46% at var(--ffl-lx, 50%) var(--ffl-ly, 38%), rgba(214, 250, 255, .26), rgba(214, 250, 255, .06) 46%, transparent 70%); }
+.ffl-face { position: absolute; inset: 0; }
+.ffl-head { position: absolute; left: 13.5%; top: 30.5%; display: grid; row-gap: .9em; text-transform: uppercase; font-size: var(--ffl-s); letter-spacing: .3em; line-height: 1; color: rgba(223, 243, 246, .86); }
+.ffl-title { margin: 0 0 .25em; font-size: var(--ffl-t); font-weight: 400; letter-spacing: .2em; color: #f1fbfc; }
+.ffl-head p { margin: 0; }
+.ffl-foot { position: absolute; left: 13.5%; right: 8%; bottom: 4.2%; display: flex; align-items: center; justify-content: space-between; gap: 6%; }
+.ffl-foot p { margin: 0; flex: none; text-transform: uppercase; font-size: var(--ffl-s); letter-spacing: .3em; line-height: 1; color: rgba(223, 243, 246, .8); }
+.ffl-mark { flex: 0 1 54%; min-width: 0; height: auto; display: block; overflow: visible; }
+.ffl-spine { position: absolute; z-index: 4; left: 0; top: 0; bottom: 0; border-radius: 3px 0 0 3px; pointer-events: none; background: linear-gradient(90deg, rgba(246, 252, 252, .92), rgba(196, 232, 236, .62) 30%, rgba(238, 249, 250, .74) 34%, rgba(160, 216, 223, .5) 63%, rgba(230, 247, 249, .6) 67%, rgba(120, 196, 206, .36)); box-shadow: inset 1px 0 0 rgba(250, 254, 254, .8), -10px 0 26px -12px rgba(190, 236, 241, .4); }
+.ffl-pclip { position: absolute; left: 5.6%; overflow: visible; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .45)); }
+.ffl-bclip { position: absolute; z-index: 9; left: 0; top: 0; overflow: visible; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .4)); }
+.ffl-open .ffl-bclip { z-index: 5; } /* set aside on the table, it lies under the spread prints */
+/* the hint sits on the page, not on the folder: page ink, not the plastic's */
+/* Ethan peeking out from behind the closed folder's left edge, hands over it. He ducks away
+   as soon as it opens (the cover swings over his side) and comes back once it's shut. */
+.ffl-peeker {
+  position: absolute; z-index: 4; width: auto; pointer-events: none; user-select: none;
+  filter: drop-shadow(-4px 10px 10px rgba(0, 0, 0, .16));
+  transition: opacity .5s var(--ease) .9s, transform .7s var(--ease) .9s;
+}
+.ffl-open .ffl-peeker { opacity: 0; transform: translateX(-28px); transition-duration: .25s, .35s; transition-delay: 0s; }
+[data-theme="dark"] .ffl-peeker { filter: drop-shadow(1px -1px 0 rgba(255, 255, 255, .14)) drop-shadow(-4px 10px 12px rgba(0, 0, 0, .5)); }
+@media (prefers-reduced-motion: reduce) { .ffl-peeker { transition: none; } }
+.ffl-hint { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; display: flex; align-items: center; gap: .9em; padding: 0 14px; border: 0; background: none; cursor: pointer; color: var(--text-2); font-family: var(--mono); font-size: 11px; line-height: 1; letter-spacing: .24em; text-transform: uppercase; border-radius: var(--r-pill); transition: color .25s; }
+.ffl-hint:hover { color: var(--text); }
+.ffl-hint:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.ffl-hint i { display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--ffl-tint); box-shadow: 0 0 10px var(--ffl-tint); }
+
+/* the chosen print's full story, under the folder; only while it is open */
+.ffl-caption { max-width: 640px; margin: var(--s-3) auto 0; padding-top: var(--s-4); border-top: 1px solid var(--line); text-align: center; min-height: 8.5em; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .35s var(--ease), transform .35s var(--ease), visibility 0s .35s; }
+.is-lookbook-open .ffl-caption { opacity: 1; visibility: visible; transform: none; transition: opacity .45s var(--ease) .5s, transform .45s var(--ease) .5s, visibility 0s .5s; }
+.ffl-caption-award { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); }
+.ffl-caption-title { margin-top: var(--s-1); font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+.ffl-caption-text { margin: var(--s-1) auto 0; color: var(--text-2); font-size: 15px; line-height: 1.55; max-width: 56ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ffl-in, .ffl-hint, .ffl-caption, .is-lookbook-open .ffl-caption { transition: none; }
+  .ffl-open .ffl-sheet:hover .ffl-in, .ffl-open .ffl-sheet.is-chosen .ffl-in { transform: none; }
+}
+
+/* ==========================================================================
+   Liquid glass
+   One material for every floating control and surface: a translucent tint
+   over a blurred, saturated backdrop, a bright specular rim on the top edge,
+   a softer bounce light on the bottom, and a sheen that follows the pointer
+   (--gx / --gy, set in site.js). Ink controls use a tinted version.
+   ========================================================================== */
+:root {
+  --glass-tint: rgba(255, 255, 255, 0.46);
+  --glass-tint-strong: rgba(255, 255, 255, 0.7);
+  --glass-rim: rgba(255, 255, 255, 0.95);
+  --glass-bounce: rgba(255, 255, 255, 0.35);
+  --glass-edge: rgba(0, 0, 0, 0.07);
+  --glass-sheen: rgba(255, 255, 255, 0.55);
+  --glass-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.22), 0 2px 6px -2px rgba(0, 0, 0, 0.08);
+  --glass-filter: blur(14px) saturate(190%) brightness(1.04);
+  --ink-glass: color-mix(in srgb, var(--ink) 84%, transparent);
+  --ink-rim: rgba(255, 255, 255, 0.35);
+}
+[data-theme="dark"] {
+  --glass-tint: rgba(44, 44, 48, 0.4);
+  --glass-tint-strong: rgba(36, 36, 40, 0.66);
+  --glass-rim: rgba(255, 255, 255, 0.26);
+  --glass-bounce: rgba(255, 255, 255, 0.08);
+  --glass-edge: rgba(255, 255, 255, 0.09);
+  --glass-sheen: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.7), 0 2px 6px -2px rgba(0, 0, 0, 0.5);
+  --glass-filter: blur(14px) saturate(160%) brightness(0.92);
+  --ink-rim: rgba(255, 255, 255, 0.9);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --glass-tint: rgba(44, 44, 48, 0.4);
+    --glass-tint-strong: rgba(36, 36, 40, 0.66);
+    --glass-rim: rgba(255, 255, 255, 0.26);
+    --glass-bounce: rgba(255, 255, 255, 0.08);
+    --glass-edge: rgba(255, 255, 255, 0.09);
+    --glass-sheen: rgba(255, 255, 255, 0.14);
+    --glass-shadow: 0 12px 34px -12px rgba(0, 0, 0, 0.7), 0 2px 6px -2px rgba(0, 0, 0, 0.5);
+    --glass-filter: blur(14px) saturate(160%) brightness(0.92);
+    --ink-rim: rgba(255, 255, 255, 0.9);
+  }
+}
+
+/* The material */
+.glass, .brand, .section-nav, .icon-btn, .btn--ghost {
+  background:
+    radial-gradient(120% 120% at var(--gx, 30%) var(--gy, 0%), var(--glass-sheen), transparent 55%),
+    linear-gradient(var(--glass-tint), var(--glass-tint));
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow:
+    inset 0 1px 0.5px var(--glass-rim),
+    inset 0 -1px 1px var(--glass-bounce),
+    inset 0 0 0 1px var(--glass-edge),
+    var(--glass-shadow);
+  color: var(--text);
+}
+/* Tinted glass for ink (primary) controls */
+.btn--ink {
+  background:
+    radial-gradient(120% 140% at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, 0.22), transparent 55%),
+    linear-gradient(var(--ink-glass), var(--ink-glass));
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow:
+    inset 0 1px 0.5px var(--ink-rim),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+    0 10px 24px -10px rgba(0, 0, 0, 0.45);
+  color: var(--on-ink);
+}
+
+/* Glass responds like a liquid: it swells slightly under the pointer and presses in. */
+.btn, .icon-btn { transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 0.4s var(--ease), background 0.4s var(--ease), opacity 0.3s var(--ease), color 0.3s var(--ease); }
+.btn:hover, .icon-btn:hover { transform: scale(1.04); opacity: 1; }
+.btn:active, .icon-btn:active { transform: scale(0.96); }
+.btn--ghost:hover, .icon-btn:hover {
+  --glass-sheen: rgba(255, 255, 255, 0.85);
+  background: radial-gradient(120% 120% at var(--gx, 30%) var(--gy, 0%), var(--glass-sheen), transparent 55%), linear-gradient(var(--glass-tint), var(--glass-tint));
+}
+[data-theme="dark"] :is(.btn--ghost, .icon-btn):hover { --glass-sheen: rgba(255, 255, 255, 0.24); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.btn--ghost, .icon-btn):hover { --glass-sheen: rgba(255, 255, 255, 0.24); } }
+
+/* The section lens: a brighter piece of glass sliding inside the pill */
+.nav-indicator {
+  background: radial-gradient(120% 120% at 50% 0%, var(--glass-sheen), transparent 60%), linear-gradient(var(--glass-tint-strong), var(--glass-tint-strong));
+  box-shadow: inset 0 1px 0.5px var(--glass-rim), inset 0 0 0 1px var(--glass-edge), 0 4px 14px -4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.55s cubic-bezier(0.3, 1.35, 0.5, 1), width 0.55s cubic-bezier(0.3, 1.35, 0.5, 1), opacity 0.3s var(--ease);
+}
+[data-theme="dark"] .nav-indicator { background: radial-gradient(120% 120% at 50% 0%, rgba(255,255,255,0.18), transparent 60%), linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.1)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nav-indicator { background: radial-gradient(120% 120% at 50% 0%, rgba(255,255,255,0.18), transparent 60%), linear-gradient(rgba(255,255,255,0.1), rgba(255,255,255,0.1)); } }
+
+@media (prefers-reduced-transparency: reduce) {
+  :root, [data-theme="dark"] { --glass-tint: var(--bg); --glass-tint-strong: var(--bg); --glass-filter: none; }
+}
+
+/* ==========================================================================
+   About: "My toolkit" — glass folders. They assemble as they scroll in, lean toward the
+   pointer, and open to fan their tools out above them (js/toolkit.js).
+   ========================================================================== */
+/* A dotted desk behind the folders, fading out at the top and bottom of the section */
+.toolkit { position: relative; isolation: isolate; }
+.toolkit::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  color: var(--text); opacity: 0.13;
+  background-image: radial-gradient(currentColor 1.1px, transparent 1.4px); background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+.toolkit-hint { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+.tk-grid {
+  list-style: none; margin: 0; padding: 70px 0 0; /* room for the first row's fan; later fans float over the row above */
+  display: grid; gap: var(--s-7) var(--s-5); grid-template-columns: minmax(0, 1fr);
+}
+/* One column: smaller folders and a taller gap, so an open fan sits in the gap instead of over the folder above. */
+@media (max-width: 699px) { .tk-grid { row-gap: 110px; max-width: 340px; margin-inline: auto; } }
+@media (min-width: 700px) { .tk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .tk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.tk-folder { position: relative; perspective: 900px; }
+.tk-folder.is-open { z-index: 5; }
+.tk-btn {
+  --rx: 0deg; --ry: 0deg;
+  position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; text-align: left;
+  color: var(--text); transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tk-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 6px; border-radius: var(--r-card); }
+
+/* Back of the folder, with its tab */
+.tk-folder { --art: none; }
+/* The back holds a generated print (js/folder-art.js, set as --art). The picture covers the tab
+   and the body as one: the body shows its lower 100/115, the tab its top-left corner. */
+.tk-back {
+  position: absolute; inset: 12% 0 0; border-radius: 4px 20px 20px 20px;
+  background:
+    var(--art) left bottom / 100% 115% no-repeat,
+    linear-gradient(180deg, color-mix(in srgb, var(--text) 13%, var(--bg-2)), color-mix(in srgb, var(--text) 6%, var(--bg-2)));
+  box-shadow: 0 24px 40px -28px rgba(0, 0, 0, 0.45);
+}
+:root[data-theme="dark"] .tk-back { filter: brightness(0.82) saturate(0.9); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tk-back { filter: brightness(0.82) saturate(0.9); } }
+.tk-back::before {
+  content: ""; position: absolute; left: 0; bottom: 100%; width: 42%; height: 15%;
+  border-radius: 14px 18px 0 0;
+  background:
+    var(--art) 0 0 / 238.1% 766.7% no-repeat,
+    color-mix(in srgb, var(--text) 13%, var(--bg-2));
+  clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%);
+}
+
+/* Tool tiles: app-icon squares in brand colours, standing in the folder's pocket. Their tops show
+   above the glass at rest; they lift and spread on hover, and fan up out of the folder when it's open. */
+.tk-tiles { position: absolute; inset: 0; pointer-events: none; }
+.tk-tile {
+  --o: calc(var(--i) - (var(--n) - 1) / 2);            /* -2 … 2: place in the row */
+  --abs: max(var(--o), -1 * var(--o));
+  --step: min(16%, calc(52% / max(var(--n) - 1, 1)));
+  position: absolute; top: 15%; left: calc(35% + var(--o) * var(--step)); width: 30%; aspect-ratio: 1;
+  z-index: var(--i); border-radius: 24%; background: var(--tile);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 14px 26px -14px rgba(0, 0, 0, 0.6);
+  transform: translateY(calc(var(--abs) * 5%)) rotate(calc(var(--o) * 7deg));
+  transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+  transition-delay: calc(var(--i) * 30ms);
+}
+.tk-tile i, .tk-mini i {
+  position: absolute; inset: 22%; background: var(--ink);
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+.tk-btn:hover .tk-tile { transform: translate(calc(var(--o) * 8%), calc(-16% + var(--abs) * 5%)) rotate(calc(var(--o) * 9deg)); }
+.tk-folder.is-open .tk-tile {
+  transform: translate(calc(var(--o) * 30%), calc(-70% + var(--abs) * 10%)) rotate(calc(var(--o) * 11deg));
+  transition-delay: calc(var(--i) * 45ms);
+}
+
+/* The glass front pane: it tips forward as the folder opens */
+.tk-front {
+  position: absolute; inset: 38% 0 0; z-index: 10; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px;
+  padding: 18px 18px 14px; border-radius: var(--r-md);
+  background:
+    radial-gradient(120% 120% at var(--gx, 25%) var(--gy, 0%), var(--glass-sheen), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 16%, transparent), color-mix(in srgb, var(--bg) 52%, transparent) 42%, color-mix(in srgb, var(--bg) 92%, transparent));
+  -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: inset 0 1px 0.5px var(--glass-rim), inset 0 -1px 1px var(--glass-bounce), inset 0 0 0 1px var(--glass-edge), 0 18px 36px -24px rgba(0, 0, 0, 0.45);
+  transform-origin: 50% 100%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tk-name { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.tk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tk-chip {
+  padding: 3px 10px; border-radius: var(--r-pill); font-size: var(--fs-label); line-height: 1.4; color: var(--text-2);
+  background: color-mix(in srgb, var(--bg) 62%, transparent); box-shadow: inset 0 0 0 1px var(--line);
+}
+.tk-dock {
+  margin-top: auto; align-self: flex-end; display: flex; gap: 5px; padding: 5px; border-radius: 12px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line), 0 8px 16px -10px rgba(0, 0, 0, 0.45);
+}
+.tk-mini { position: relative; width: 22px; height: 22px; border-radius: 7px; background: var(--tile); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+
+.tk-btn:hover .tk-front { transform: rotateX(-12deg); }
+.tk-folder.is-open .tk-front { transform: rotateX(-26deg); }
+
+/* Assemble on scroll: the back lands, the tiles drop in, then the glass front settles */
+.js .tk-folder:not(.is-in) .tk-back { opacity: 0; transform: translateY(26px); }
+.js .tk-folder:not(.is-in) .tk-tiles { opacity: 0; transform: translateY(-40px); }
+.js .tk-folder:not(.is-in) .tk-front { opacity: 0; transform: translateY(30px) rotateX(-50deg); }
+.tk-back, .tk-tiles { transition: opacity 0.6s var(--ease), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tk-folder.is-in .tk-back { transition-delay: calc(var(--d) * 90ms); }
+.tk-folder.is-in .tk-tiles { transition-delay: calc(var(--d) * 90ms + 120ms); }
+.tk-folder.is-in .tk-front { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s var(--ease); }
+.tk-folder.is-in:not(.is-settled) .tk-front { transition-delay: calc(var(--d) * 90ms + 240ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-btn, .tk-front, .tk-tile { transition: none !important; }
+  .tk-btn { transform: none; }
+}
+
+/* ---------- Resume page ---------- */
+/* Hero: words on the left, portrait with floating labels on the right */
+.rp-hero { padding-bottom: var(--s-7); }
+.rp-hero-grid { display: grid; gap: var(--s-8); align-items: center; }
+@media (min-width: 960px) { .rp-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.rp-hero .title-2tone { font-size: clamp(40px, 5.2vw, 72px); }
+.rp-hero .lead { margin-top: var(--s-5); }
+.rp-hero .btn-row { margin-top: var(--s-6); }
+.rp-status {
+  display: inline-flex; align-items: center; gap: var(--s-2); margin-bottom: var(--s-5);
+  padding: 6px 14px 6px 10px; border-radius: var(--r-pill); background: var(--bg-2);
+  font-size: 13px; font-weight: 500; color: var(--text);
+}
+.rp-portrait { position: relative; margin: 0; width: min(100%, 600px); justify-self: center; }
+/* The cutout stands in front of a black, gray and white gradient panel; his head rises
+   above the panel, and the panel's rounded bottom trims the shirt. */
+.rp-cut { position: relative; padding-top: 14%; clip-path: inset(0 0 0 0 round 0 0 var(--r-card) var(--r-card)); }
+.rp-stage {
+  position: absolute; inset: 30% 0 0; border-radius: var(--r-card);
+  background:
+    radial-gradient(70% 60% at 22% 12%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(155deg, #f2f2f3 0%, #b9b9be 28%, #6e6e73 55%, #2c2c2f 78%, #0b0b0c 100%);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.rp-cutout { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.28)); }
+.rp-float {
+  position: absolute; display: grid; padding: 10px 14px; border-radius: var(--r-md);
+  background: var(--nav-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 1px var(--line), var(--shadow); font-size: 14px; font-weight: 600; white-space: nowrap;
+  animation: rp-bob 6s ease-in-out infinite;
+}
+.rp-float small { font-family: var(--mono); font-size: var(--fs-micro); font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3); }
+.rp-float--1 { top: 10%; left: -12%; }
+.rp-float--2 { top: 46%; right: -10%; animation-delay: -2s; }
+.rp-float--3 { bottom: 8%; left: -6%; animation-delay: -4s; }
+@media (max-width: 520px) { .rp-float--1, .rp-float--3 { left: -2%; } .rp-float--2 { right: -2%; } }
+@keyframes rp-bob { 50% { transform: translateY(-8px); } }
+
+.rp-stats {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-5);
+  margin: var(--s-8) 0 0; padding-top: var(--s-6); border-top: 1px solid var(--line);
+}
+@media (min-width: 768px) { .rp-stats { grid-template-columns: repeat(4, 1fr); } }
+.rp-stats dt { font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+.rp-stats dd { margin: var(--s-1) 0 0; font-size: clamp(36px, 4.4vw, 56px); font-weight: 600; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.rp-stats small { margin-left: 4px; font-size: 0.35em; font-weight: 500; letter-spacing: 0; color: var(--text-2); }
+
+.rp-section { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+/* Section heading with a big outlined number */
+.rp-head { position: relative; margin-bottom: var(--s-7); }
+.rp-num {
+  display: block; margin-bottom: var(--s-2); font-size: clamp(56px, 8vw, 104px); font-weight: 600; line-height: 0.9; letter-spacing: -0.05em;
+  color: transparent; -webkit-text-stroke: 1px var(--text-3);
+}
+
+/* 01 Profile */
+.rp-profile { display: grid; gap: var(--s-7); }
+@media (min-width: 960px) { .rp-profile { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--s-8); } }
+.rp-body { display: grid; align-content: start; gap: var(--s-4); font-size: 18px; line-height: 1.65; color: var(--text-2); max-width: 34em; }
+.rp-does { display: grid; gap: var(--s-4); }
+@media (min-width: 640px) { .rp-does { grid-template-columns: repeat(3, 1fr); } }
+.rp-does li { padding: var(--s-5); border-radius: var(--r-card); background: var(--bg-2); }
+.rp-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-sm); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.rp-icon svg { width: 22px; height: 22px; }
+.rp-does h3 { margin-top: var(--s-4); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+.rp-does p { margin-top: var(--s-2); font-size: 15px; line-height: 1.55; color: var(--text-2); }
+
+/* 02 Experience: a timeline with a line and dots */
+.rp-timeline { position: relative; display: grid; gap: var(--s-6); }
+.rp-timeline::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: 5px; width: 1px; background: var(--line); }
+.rp-timeline > li { position: relative; display: grid; gap: var(--s-2); padding-left: var(--s-6); }
+.rp-timeline > li::before {
+  content: ""; position: absolute; left: 0; top: 6px; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--bg); box-shadow: inset 0 0 0 2px var(--text-3);
+}
+.rp-timeline > li.is-now::before { background: var(--text); box-shadow: 0 0 0 4px var(--bg-2); }
+@media (min-width: 768px) {
+  .rp-timeline::before { left: 165px; }
+  .rp-timeline > li { grid-template-columns: 140px 1fr; gap: var(--s-7); padding-left: 0; }
+  .rp-timeline > li::before { left: 160px; }
+}
+.rp-timeline time { font-family: var(--mono); font-size: 13px; color: var(--text-3); padding-top: 2px; }
+.rp-job h3 { font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.rp-where { margin-top: 2px; color: var(--text-2); }
+.rp-job ul { display: grid; gap: var(--s-2); margin-top: var(--s-3); max-width: 40em; color: var(--text-2); line-height: 1.55; }
+.rp-job ul li { padding-left: 1.1em; text-indent: -1.1em; }
+.rp-job ul li::before { content: "→ "; color: var(--text-3); }
+
+/* 03 Education */
+.rp-edu { display: grid; gap: var(--s-4); }
+@media (min-width: 768px) { .rp-edu { grid-template-columns: repeat(3, 1fr); } }
+.rp-edu li { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-5); border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--line); }
+.rp-edu li.is-now { background: var(--text); color: var(--bg); box-shadow: none; }
+.rp-edu h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.rp-edu p { font-size: 15px; line-height: 1.5; opacity: 0.72; }
+.rp-edu time { margin-top: auto; padding-top: var(--s-4); font-family: var(--mono); font-size: 13px; opacity: 0.6; }
+.rp-tag {
+  align-self: flex-start; padding: 3px 10px; border-radius: var(--r-pill); background: var(--bg); color: var(--text);
+  font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+/* 04 Skills: the glass folders from About (.tk-*), three to a row on wide screens */
+.rp-head--split { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-4); }
+@media (min-width: 1100px) { .rp-folders { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--s-7); } }
+
+/* 05 Projects */
+.rp-projects { display: grid; gap: var(--s-4); }
+@media (min-width: 640px) { .rp-projects { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .rp-projects { grid-template-columns: repeat(3, 1fr); } }
+.rp-projects > li { display: flex; }
+.rp-project {
+  display: flex; flex-direction: column; width: 100%; overflow: hidden; border-radius: var(--r-card);
+  background: var(--bg-2); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.rp-project img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; }
+a.rp-project:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.rp-project-body { display: flex; flex-direction: column; gap: var(--s-1); flex: 1; padding: var(--s-4) var(--s-5) var(--s-5); }
+.rp-project-body strong { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.rp-project-body > span:not(.platforms) { font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.rp-project-body .platforms { margin-top: auto; padding-top: var(--s-3); }
+.rp-project--text { justify-content: flex-end; }
+.rp-qr { display: grid; place-items: center; flex: 1; min-height: 160px; color: var(--text-3); }
+.rp-qr svg { width: 72px; height: 72px; }
+.rp-more { margin-top: var(--s-6); }
+
+/* 06 Awards: one column per year */
+.rp-awards { display: grid; gap: var(--s-6); }
+@media (min-width: 900px) { .rp-awards { grid-template-columns: repeat(3, 1fr); gap: var(--s-5); } }
+.rp-awards h3 { font-size: clamp(40px, 5vw, 64px); font-weight: 600; line-height: 1; letter-spacing: -0.04em; }
+.rp-awards ul { display: grid; margin-top: var(--s-4); }
+.rp-awards li { display: grid; gap: 2px; padding: var(--s-3) 0; border-top: 1px solid var(--line); }
+.rp-awards strong { font-weight: 600; line-height: 1.35; }
+.rp-awards span { font-size: 14px; color: var(--text-2); }
+
+/* 07 Contact */
+.rp-contact-card {
+  display: grid; gap: var(--s-7); padding: clamp(24px, 5vw, 56px); border-radius: var(--r-card); background: var(--bg-2);
+}
+@media (min-width: 960px) { .rp-contact-card { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); align-items: end; } }
+.rp-ref { margin-top: var(--s-4); color: var(--text-2); }
+.rp-contact .btn-row { margin-top: var(--s-6); }
+.rp-links div { padding: var(--s-3) 0; border-top: 1px solid var(--line); }
+.rp-links dt { font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+.rp-links dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.rp-links a:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-float { animation: none; }
+  .rp-project { transition: none; }
+}
+
+/* ---------- Footer ----------
+   The resume's own footer: name and role, jump links, where to find Ethan, and his
+   3D character peeking in from the right edge. */
+.site-footer { position: relative; overflow-x: clip; --peek-w: 170px; --peek-rise: 40px; padding: var(--s-8) 0 var(--s-6); border-top: 1px solid var(--line); font-size: 14px; color: var(--text-2); }
+.site-footer .container { position: relative; z-index: 1; }
+.footer-grid { display: grid; gap: var(--s-6); }
+@media (min-width: 768px) { .footer-grid { grid-template-columns: 1.6fr 1fr 1fr; } }
+.footer-name { font-size: clamp(28px, 3.4vw, 40px); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; color: var(--text); }
+.footer-role { margin-top: var(--s-2); max-width: 26em; }
+.footer-about .btn-row { margin-top: var(--s-5); }
+.footer-grid h2 { font-family: var(--mono); font-size: var(--fs-label); font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); margin-bottom: var(--s-3); }
+.footer-grid li + li { margin-top: var(--s-2); }
+.footer-grid a:hover { color: var(--text); }
+@media (max-width: 767px) {
+  .footer-grid li a { display: inline-block; padding-block: 4px; }
+  .footer-grid li + li { margin-top: var(--s-1); }
+}
+.footer-note { margin-top: var(--s-7); padding-top: var(--s-5); padding-right: 130px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); color: var(--text-3); font-size: 13px; }
+.footer-note a:hover { color: var(--text); }
+.footer-peek {
+  position: absolute; right: 0; bottom: 0; z-index: 0;
+  width: var(--peek-w); height: auto; pointer-events: none;
+}
+.js .footer-peek { transform: translateX(75%) rotate(6deg); transform-origin: 100% 100%; transition: transform 1s var(--ease) 0.2s; }
+.js .is-peeking .footer-peek { transform: none; }
+[data-theme="dark"] .footer-peek { filter: drop-shadow(-1px -1px 0 rgba(255,255,255,0.18)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .footer-peek { filter: drop-shadow(-1px -1px 0 rgba(255,255,255,0.18)); } }
+.site-footer .container { position: relative; z-index: 1; }
+.footer-note { padding-right: 130px; }
+@media (min-width: 768px) {
+  .site-footer { --peek-w: 220px; }
+  .site-footer .container { padding-right: calc(var(--gutter) + 180px); }
+  .footer-note { padding-right: 0; }
+}
+@media (min-width: 960px) {
+  /* Height follows the footer, so the head always rises exactly --peek-rise above the footer line */
+  .footer-peek { top: calc(-1 * var(--peek-rise)); height: calc(100% + var(--peek-rise)); width: auto; }
+  .site-footer .container { padding-right: calc(var(--gutter) + 280px); }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .footer-note { flex-direction: column; gap: var(--s-1); } /* keep the credits clear of the character */
+}
+
+/* "Open to work" dot */
+.where-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(52, 199, 89, .5); animation: where-pulse 2.4s ease-out infinite; }
+@keyframes where-pulse { 70%, 100% { box-shadow: 0 0 0 7px rgba(52, 199, 89, 0); } }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .js .scroll-reveal { opacity: 1; transform: none; }
+  .rise .line > span { transform: none; animation: none; }
+  .where-dot { animation: none; }
+}
