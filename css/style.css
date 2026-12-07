@@ -131,7 +131,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 main { padding-top: var(--header-h); }
-@media (min-width: 1100px) { :root { --header-h: var(--nav-h); } }
+@media (min-width: 1200px) { :root { --header-h: var(--nav-h); } }
 
 .section { padding: var(--s-8) 0; border-top: 1px solid var(--line); }
 .section--flush { border-top: 0; }
@@ -208,7 +208,7 @@ main { padding-top: var(--header-h); }
 
 /* ---------- Header ----------
    Brand on the left, the resume's sections in a glass pill (the lens slides to the section
-   on screen), theme and Download PDF on the right. Below 1100px the sections move to a
+   on screen), theme and Download PDF on the right. Below 1200px the sections move to a
    second row that scrolls sideways. */
 .site-header {
   position: fixed; inset: 0 0 auto 0; z-index: 100;
@@ -242,7 +242,7 @@ main { padding-top: var(--header-h); }
   border-radius: var(--r-pill); opacity: 0;
 }
 .nav-indicator.is-ready { opacity: 1; }
-@media (min-width: 1100px) {
+@media (min-width: 1200px) {
   .site-header { padding: 12px 0; }
   .header-bar { flex-wrap: nowrap; }
   .section-nav { order: 0; width: auto; }
@@ -1225,17 +1225,14 @@ html.wp-open { overflow: hidden; }
   font-size: 13px; font-weight: 500; color: var(--text);
 }
 .rp-portrait { position: relative; margin: 0; width: min(100%, 600px); justify-self: center; }
-/* The cutout stands in front of a black, gray and white gradient panel; his head rises
-   above the panel, and the panel's rounded bottom trims the shirt. */
-.rp-cut { position: relative; padding-top: 14%; clip-path: inset(0 0 0 0 round 0 0 var(--r-card) var(--r-card)); }
-.rp-stage {
-  position: absolute; inset: 30% 0 0; border-radius: var(--r-card);
-  background:
-    radial-gradient(70% 60% at 22% 12%, rgba(255, 255, 255, 0.9), transparent 70%),
-    linear-gradient(155deg, #f2f2f3 0%, #b9b9be 28%, #6e6e73 55%, #2c2c2f 78%, #0b0b0c 100%);
-  box-shadow: inset 0 0 0 1px var(--line);
+/* The cutout stands on the page itself, no panel behind it; the shirt fades out at the bottom. */
+.rp-cut { position: relative; padding-top: 14%; }
+.rp-cutout {
+  position: relative; display: block; width: 100%; height: auto;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.22));
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
 }
-.rp-cutout { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.28)); }
 .rp-float {
   position: absolute; display: grid; padding: 10px 14px; border-radius: var(--r-md);
   background: var(--nav-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -1366,7 +1363,9 @@ a.rp-project:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 /* ---------- Footer ----------
    The resume's own footer: name and role, jump links, where to find Ethan, and his
    3D character peeking in from the right edge. */
-.site-footer { position: relative; overflow-x: clip; --peek-w: 170px; --peek-rise: 40px; padding: var(--s-8) 0 var(--s-6); border-top: 1px solid var(--line); font-size: 14px; color: var(--text-2); }
+.site-footer { position: relative; overflow-x: clip; --peek-w: 170px; --peek-rise: 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--text-2); }
+/* The links and the 3D character sit in the top part; the dotted name runs underneath. */
+.footer-top { position: relative; padding: var(--s-8) 0 var(--s-6); }
 .site-footer .container { position: relative; z-index: 1; }
 .footer-grid { display: grid; gap: var(--s-6); }
 @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.6fr 1fr 1fr; } }
@@ -1405,6 +1404,99 @@ a.rp-project:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 @media (min-width: 768px) and (max-width: 1099px) {
   .footer-note { flex-direction: column; gap: var(--s-1); } /* keep the credits clear of the character */
 }
+
+/* ---------- 05 How I work: the step path (js/steps-path.js) ---------- */
+.sp {
+  --sp-accent: #8e8e93; /* the gray end of the route and tile gradients */
+  position: relative; overflow: hidden; padding: var(--s-5); border-radius: var(--r-card);
+  background:
+    radial-gradient(60% 45% at 50% 0%, color-mix(in srgb, var(--text) 7%, transparent), transparent),
+    var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+@media (min-width: 768px) { .sp { padding: var(--s-6) var(--s-7); } }
+.sp-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.sp-status { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.sp-btn {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%;
+  background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); transition: background-color .2s, opacity .2s;
+}
+.sp-btn:hover { background: var(--bg-2); }
+.sp-btn:disabled { opacity: 0.35; cursor: default; }
+.sp-btn:focus-visible, .sp-next:focus-visible, .sp-knob:focus-visible, .sp-point:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.sp-track { position: relative; height: 92px; margin-top: var(--s-3); touch-action: none; user-select: none; -webkit-user-select: none; }
+.sp-svg { position: absolute; inset: 0; overflow: visible; }
+.sp-route { stroke: var(--line); }
+[data-theme="dark"] .sp-route { stroke: rgba(255,255,255,0.16); }
+.sp-stop-a { stop-color: var(--ink); }
+.sp-stop-b { stop-color: var(--sp-accent); }
+.sp-fill { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ink) 35%, transparent)); }
+.sp-point { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.sp-point span {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--line); background: var(--bg); color: var(--text-3);
+  font-size: 12px; font-weight: 600; transition: transform .35s var(--ease), background-color .2s, border-color .2s, color .2s;
+}
+.sp-point.is-done span { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
+.sp-point.is-current span { transform: scale(1.15); }
+.sp-knob-wrap { position: absolute; left: 0; top: 0; width: 44px; height: 44px; z-index: 2; }
+.sp-knob { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: grab; touch-action: none; }
+.sp-knob:active { cursor: grabbing; }
+.sp-knob span {
+  display: block; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--bg);
+  background: linear-gradient(135deg, var(--sp-accent), var(--ink));
+  box-shadow: 0 0 0 2px var(--ink), 0 8px 18px -4px color-mix(in srgb, var(--ink) 60%, transparent);
+  transition: transform .2s var(--ease);
+}
+.sp-knob:active span { transform: scale(1.2); }
+.sp-burst { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+.sp-burst span { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--ink); }
+.sp-burst span.is-alt { background: var(--sp-accent); }
+
+.sp-stage { position: relative; height: 240px; margin-top: var(--s-2); perspective: 1000px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.sp-stage:active { cursor: grabbing; }
+.sp-cards { position: relative; height: 100%; }
+.sp-card { position: absolute; left: 50%; top: 0; width: 300px; will-change: transform, opacity; }
+.sp-card-in {
+  position: relative; overflow: hidden; padding: var(--s-5); border-radius: var(--r-card);
+  background: var(--bg); box-shadow: inset 0 0 0 1px var(--line), 0 26px 44px -28px rgba(0, 0, 0, 0.45);
+}
+.sp-num {
+  position: absolute; right: -8px; top: -24px; font-size: 120px; font-weight: 800; line-height: 1; letter-spacing: -0.06em;
+  color: color-mix(in srgb, var(--text) 7%, transparent); pointer-events: none; user-select: none;
+}
+.sp-card-head { position: relative; display: flex; align-items: center; gap: var(--s-3); }
+.sp-tile {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md);
+  background: linear-gradient(135deg, var(--ink), var(--sp-accent)); color: var(--on-ink);
+}
+.sp-tile svg { width: 20px; height: 20px; }
+.sp-step { font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); }
+.sp-card h3 { position: relative; margin-top: var(--s-3); font-size: 21px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
+.sp-card p { position: relative; margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+
+.sp-controls { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-4); }
+.sp-hint { font-size: 12px; text-align: center; color: var(--text-3); }
+.sp-next {
+  display: inline-flex; align-items: center; gap: var(--s-2); height: 44px; padding: 0 var(--s-4); border-radius: var(--r-pill);
+  background: var(--ink); color: var(--on-ink); font-size: 14px; font-weight: 600; white-space: nowrap; transition: transform .2s var(--ease);
+}
+.sp-next:hover { transform: scale(1.04); }
+
+/* Without JavaScript: the steps as a plain list of cards */
+.sp:not(.is-ready) .sp-top, .sp:not(.is-ready) .sp-track, .sp:not(.is-ready) .sp-controls { display: none; }
+.sp:not(.is-ready) .sp-stage { height: auto; perspective: none; cursor: auto; }
+.sp:not(.is-ready) .sp-cards { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.sp:not(.is-ready) .sp-card { position: static; width: auto; }
+@media (max-width: 520px) { .sp-hint { display: none; } }
+
+/* Halftone "Eljohn" across the bottom of the footer (js/halftone.js sets its height) */
+.halftone {
+  position: relative; height: 22vw; overflow: hidden; touch-action: pan-y;
+  font-family: var(--font); color: var(--text); --halftone-warm: var(--text-3);
+}
+.halftone canvas { display: block; width: 100%; height: 100%; }
 
 /* "Open to work" dot */
 .where-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(52, 199, 89, .5); animation: where-pulse 2.4s ease-out infinite; }

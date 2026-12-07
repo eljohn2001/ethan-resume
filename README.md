@@ -1,7 +1,7 @@
 # Ethan Crisostomo — Digital Resume
 
 A one-page digital resume for Eljohn “Ethan” S. Crisostomo: profile, experience, education,
-skills, projects, awards and contact, with a print-ready PDF version built into the page.
+skills, how I work, projects, awards and contact, with a print-ready PDF version built into the page.
 
 Built with plain HTML, CSS and JavaScript. No build step and no dependencies.
 
@@ -25,6 +25,8 @@ js/main.js          theme toggle, section nav, scroll reveals, footer character
 js/toolkit.js       the glass skill folders
 js/folder-art.js    the folder artwork
 js/print.js         "Download PDF": prints the resume sheet
+js/steps-path.js    "How I work": the draggable step route and cards
+js/halftone.js      the dotted "Eljohn" wordmark in the footer
 assets/             portrait, project shots, icons, favicon, 3D character
 ```
 

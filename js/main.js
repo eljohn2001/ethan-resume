@@ -2,6 +2,8 @@
 // the footer character, glass sheen, Download PDF and the Skills folders.
 import { printResume } from './print.js';
 import { initToolkit } from './toolkit.js';
+import { initStepsPath } from './steps-path.js';
+import { initHalftone } from './halftone.js';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {
@@ -130,6 +132,8 @@ function boot() {
   initPeek();
   initGlass();
   initToolkit();
+  initStepsPath(document.querySelector('[data-steps-path]'));
+  initHalftone(document.querySelector('[data-halftone]'));
   document.querySelectorAll('[data-paper-print]').forEach((b) => b.addEventListener('click', printResume));
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 }
