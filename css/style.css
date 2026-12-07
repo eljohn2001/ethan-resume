@@ -131,7 +131,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 main { padding-top: var(--header-h); }
-@media (min-width: 1200px) { :root { --header-h: var(--nav-h); } }
+@media (min-width: 1100px) { :root { --header-h: var(--nav-h); } }
 
 .section { padding: var(--s-8) 0; border-top: 1px solid var(--line); }
 .section--flush { border-top: 0; }
@@ -208,7 +208,7 @@ main { padding-top: var(--header-h); }
 
 /* ---------- Header ----------
    Brand on the left, the resume's sections in a glass pill (the lens slides to the section
-   on screen), theme and Download PDF on the right. Below 1200px the sections move to a
+   on screen), theme and Download PDF on the right. Below 1100px the sections move to a
    second row that scrolls sideways. */
 .site-header {
   position: fixed; inset: 0 0 auto 0; z-index: 100;
@@ -242,7 +242,7 @@ main { padding-top: var(--header-h); }
   border-radius: var(--r-pill); opacity: 0;
 }
 .nav-indicator.is-ready { opacity: 1; }
-@media (min-width: 1200px) {
+@media (min-width: 1100px) {
   .site-header { padding: 12px 0; }
   .header-bar { flex-wrap: nowrap; }
   .section-nav { order: 0; width: auto; }
@@ -1213,7 +1213,7 @@ html.wp-open { overflow: hidden; }
 
 /* ---------- Resume page ---------- */
 /* Hero: words on the left, portrait with floating labels on the right */
-.rp-hero { padding-bottom: var(--s-7); }
+.rp-hero { padding-bottom: var(--s-7); overflow-x: clip; } /* the swinging card never widens the page */
 .rp-hero-grid { display: grid; gap: var(--s-8); align-items: center; }
 @media (min-width: 960px) { .rp-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .rp-hero .title-2tone { font-size: clamp(40px, 5.2vw, 72px); }
@@ -1225,14 +1225,98 @@ html.wp-open { overflow: hidden; }
   font-size: 13px; font-weight: 500; color: var(--text);
 }
 .rp-portrait { position: relative; margin: 0; width: min(100%, 600px); justify-self: center; }
-/* The cutout stands on the page itself, no panel behind it; the shirt fades out at the bottom. */
-.rp-cut { position: relative; padding-top: 14%; }
-.rp-cutout {
-  position: relative; display: block; width: 100%; height: auto;
-  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.22));
-  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+/* The hanging card sits in the middle of the portrait column; the strap runs up toward the header. */
+.rp-portrait--badge { display: grid; justify-items: center; padding-block: var(--s-4); }
+@media (min-width: 960px) { .rp-portrait--badge { margin-top: calc(-1 * var(--s-9)); } }
+
+/* ---------- Hero: swinging ID badge ----------
+   A printed PVC card on a woven lanyard: full-bleed portrait, a dark band with the name,
+   a punched hole held by a black lobster clasp. It stays dark in both themes, like the real thing. */
+.id-badge {
+  --angle: 0deg;
+  position: relative; justify-self: center; width: min(100%, 300px);
+  touch-action: pan-y; user-select: none;
 }
+@media (min-width: 960px) { .id-strap { height: 170px; } }
+.id-swing {
+  display: flex; flex-direction: column; align-items: center;
+  transform-origin: 50% 0; transform: rotate(var(--angle));
+  will-change: transform;
+  filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .28)) drop-shadow(0 4px 6px rgba(0, 0, 0, .18));
+}
+/* woven strap: a fine twill, the studio name knitted in large, shading at the folded edges */
+.id-strap {
+  position: relative; z-index: 2; width: 40px; height: 110px; margin-bottom: -6px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 18px; padding-bottom: 10px;
+  background-color: #151517;
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.55), transparent 22%, transparent 78%, rgba(0,0,0,.55)),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.4) 0 1px, transparent 1px 3px);
+  border-radius: 0 0 3px 3px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+          mask-image: linear-gradient(to bottom, transparent, #000 35%);
+}
+.id-strap span {
+  writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
+  font-size: 23px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: #36363a;
+}
+.id-clip { position: relative; z-index: 1; display: block; width: 64px; height: 120px; overflow: visible; }
+.id-card {
+  position: relative; width: 100%; aspect-ratio: 54 / 86; margin-top: -30px; overflow: hidden;
+  border-radius: var(--r-md); background: #0c0c0e; color: #f5f5f7;
+  /* the punched hole: 8px round, 22px from the top, where the clasp's hook ends */
+  -webkit-mask-image: radial-gradient(circle at 50% 22px, transparent 7.5px, #000 8px);
+          mask-image: radial-gradient(circle at 50% 22px, transparent 7.5px, #000 8px);
+}
+.id-photo {
+  position: absolute; inset: 0 0 auto; width: 100%; height: 76%;
+  object-fit: cover; object-position: 50% 0; pointer-events: none;
+  /* the photo is a cutout, so it stands on a soft studio backdrop */
+  padding-top: 18%;
+  background: radial-gradient(70% 55% at 50% 38%, #5a5a60, #2a2a2e 60%, #121214);
+}
+/* shade under the header, a soft light low on the band (the references' glow, kept monochrome) */
+.id-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(0,0,0,.55), transparent 22%),
+    radial-gradient(60% 34% at 100% 100%, rgba(255,255,255,.16), transparent 70%),
+    radial-gradient(40% 26% at 0% 0%, rgba(255,255,255,.1), transparent 70%);
+}
+.id-head {
+  position: absolute; inset: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 16px 18px;
+}
+.id-mark { width: 22px; height: 22px; color: #fff; }
+.id-brand {
+  display: grid; justify-items: end; gap: 3px;
+  font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; text-transform: uppercase;
+}
+.id-brand span, .id-role, .id-foot { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.id-brand span { font-size: 8px; font-weight: 500; letter-spacing: .24em; color: rgba(255,255,255,.6); }
+.id-band {
+  position: absolute; inset: auto 0 0; height: 30%;
+  display: flex; flex-direction: column; padding: 4px 18px 16px;
+  background: #0c0c0e;
+}
+.id-edge { position: absolute; left: 0; bottom: 100%; width: 100%; height: 30px; margin-bottom: -1px; fill: #0c0c0e; }
+.id-name { font-size: 25px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.id-name em { font-style: normal; color: #8e8e93; }
+.id-role { margin-top: 6px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.62); }
+.id-foot {
+  display: flex; justify-content: space-between; gap: var(--s-3); margin-top: auto;
+  font-size: 9px; letter-spacing: .06em; color: rgba(255,255,255,.5);
+}
+/* the plastic: a diagonal gloss and a hairline rim */
+.id-sheen {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.1) 42%, transparent 52%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.id-badge.is-grabbing { cursor: grabbing; }
+.js .id-badge { cursor: grab; }
+
 .rp-float {
   position: absolute; display: grid; padding: 10px 14px; border-radius: var(--r-md);
   background: var(--nav-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -1243,7 +1327,7 @@ html.wp-open { overflow: hidden; }
 .rp-float--1 { top: 10%; left: -12%; }
 .rp-float--2 { top: 46%; right: -10%; animation-delay: -2s; }
 .rp-float--3 { bottom: 8%; left: -6%; animation-delay: -4s; }
-@media (max-width: 520px) { .rp-float--1, .rp-float--3 { left: -2%; } .rp-float--2 { right: -2%; } }
+@media (max-width: 520px) { .rp-float--1, .rp-float--3 { left: -2%; } .rp-float--2 { right: -2%; } .rp-float--3 { bottom: auto; top: 58%; } }
 @keyframes rp-bob { 50% { transform: translateY(-8px); } }
 
 .rp-stats {
@@ -1405,93 +1489,7 @@ a.rp-project:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
   .footer-note { flex-direction: column; gap: var(--s-1); } /* keep the credits clear of the character */
 }
 
-/* ---------- 05 How I work: the step path (js/steps-path.js) ---------- */
-.sp {
-  --sp-accent: #8e8e93; /* the gray end of the route and tile gradients */
-  position: relative; overflow: hidden; padding: var(--s-5); border-radius: var(--r-card);
-  background:
-    radial-gradient(60% 45% at 50% 0%, color-mix(in srgb, var(--text) 7%, transparent), transparent),
-    var(--bg-2);
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-@media (min-width: 768px) { .sp { padding: var(--s-6) var(--s-7); } }
-.sp-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
-.sp-status { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); font-variant-numeric: tabular-nums; }
-.sp-btn {
-  display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%;
-  background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); transition: background-color .2s, opacity .2s;
-}
-.sp-btn:hover { background: var(--bg-2); }
-.sp-btn:disabled { opacity: 0.35; cursor: default; }
-.sp-btn:focus-visible, .sp-next:focus-visible, .sp-knob:focus-visible, .sp-point:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-
-.sp-track { position: relative; height: 92px; margin-top: var(--s-3); touch-action: none; user-select: none; -webkit-user-select: none; }
-.sp-svg { position: absolute; inset: 0; overflow: visible; }
-.sp-route { stroke: var(--line); }
-[data-theme="dark"] .sp-route { stroke: rgba(255,255,255,0.16); }
-.sp-stop-a { stop-color: var(--ink); }
-.sp-stop-b { stop-color: var(--sp-accent); }
-.sp-fill { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ink) 35%, transparent)); }
-.sp-point { position: absolute; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
-.sp-point span {
-  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
-  border: 2px solid var(--line); background: var(--bg); color: var(--text-3);
-  font-size: 12px; font-weight: 600; transition: transform .35s var(--ease), background-color .2s, border-color .2s, color .2s;
-}
-.sp-point.is-done span { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
-.sp-point.is-current span { transform: scale(1.15); }
-.sp-knob-wrap { position: absolute; left: 0; top: 0; width: 44px; height: 44px; z-index: 2; }
-.sp-knob { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: grab; touch-action: none; }
-.sp-knob:active { cursor: grabbing; }
-.sp-knob span {
-  display: block; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--bg);
-  background: linear-gradient(135deg, var(--sp-accent), var(--ink));
-  box-shadow: 0 0 0 2px var(--ink), 0 8px 18px -4px color-mix(in srgb, var(--ink) 60%, transparent);
-  transition: transform .2s var(--ease);
-}
-.sp-knob:active span { transform: scale(1.2); }
-.sp-burst { position: absolute; left: 50%; top: 50%; pointer-events: none; }
-.sp-burst span { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--ink); }
-.sp-burst span.is-alt { background: var(--sp-accent); }
-
-.sp-stage { position: relative; height: 240px; margin-top: var(--s-2); perspective: 1000px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.sp-stage:active { cursor: grabbing; }
-.sp-cards { position: relative; height: 100%; }
-.sp-card { position: absolute; left: 50%; top: 0; width: 300px; will-change: transform, opacity; }
-.sp-card-in {
-  position: relative; overflow: hidden; padding: var(--s-5); border-radius: var(--r-card);
-  background: var(--bg); box-shadow: inset 0 0 0 1px var(--line), 0 26px 44px -28px rgba(0, 0, 0, 0.45);
-}
-.sp-num {
-  position: absolute; right: -8px; top: -24px; font-size: 120px; font-weight: 800; line-height: 1; letter-spacing: -0.06em;
-  color: color-mix(in srgb, var(--text) 7%, transparent); pointer-events: none; user-select: none;
-}
-.sp-card-head { position: relative; display: flex; align-items: center; gap: var(--s-3); }
-.sp-tile {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-md);
-  background: linear-gradient(135deg, var(--ink), var(--sp-accent)); color: var(--on-ink);
-}
-.sp-tile svg { width: 20px; height: 20px; }
-.sp-step { font-family: var(--mono); font-size: var(--fs-micro); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); }
-.sp-card h3 { position: relative; margin-top: var(--s-3); font-size: 21px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); }
-.sp-card p { position: relative; margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--text-2); }
-
-.sp-controls { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-4); }
-.sp-hint { font-size: 12px; text-align: center; color: var(--text-3); }
-.sp-next {
-  display: inline-flex; align-items: center; gap: var(--s-2); height: 44px; padding: 0 var(--s-4); border-radius: var(--r-pill);
-  background: var(--ink); color: var(--on-ink); font-size: 14px; font-weight: 600; white-space: nowrap; transition: transform .2s var(--ease);
-}
-.sp-next:hover { transform: scale(1.04); }
-
-/* Without JavaScript: the steps as a plain list of cards */
-.sp:not(.is-ready) .sp-top, .sp:not(.is-ready) .sp-track, .sp:not(.is-ready) .sp-controls { display: none; }
-.sp:not(.is-ready) .sp-stage { height: auto; perspective: none; cursor: auto; }
-.sp:not(.is-ready) .sp-cards { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-.sp:not(.is-ready) .sp-card { position: static; width: auto; }
-@media (max-width: 520px) { .sp-hint { display: none; } }
-
-/* Halftone "Eljohn" across the bottom of the footer (js/halftone.js sets its height) */
+/* Halftone "eljohn" across the bottom of the footer (js/halftone.js sets its height) */
 .halftone {
   position: relative; height: 22vw; overflow: hidden; touch-action: pan-y;
   font-family: var(--font); color: var(--text); --halftone-warm: var(--text-3);
