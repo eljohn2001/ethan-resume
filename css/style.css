@@ -1288,7 +1288,13 @@ html.wp-open { overflow: hidden; }
   position: absolute; inset: 0 0 auto; display: flex; align-items: flex-start; justify-content: space-between;
   padding: 16px 18px;
 }
-.id-mark { width: 22px; height: 22px; color: #fff; }
+.id-mark {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,.85); color: #fff;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.02em; line-height: 1;
+}
+.id-open { display: inline-flex; align-items: center; gap: 6px; }
+.id-open::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
 .id-brand {
   display: grid; justify-items: end; gap: 3px;
   font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; text-transform: uppercase;
@@ -1507,4 +1513,125 @@ a.rp-project:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
   .js .scroll-reveal { opacity: 1; transform: none; }
   .rise .line > span { transform: none; animation: none; }
   .where-dot { animation: none; }
+}
+
+/* ==========================================================================
+   Phones (up to 767px): a mobile-first pass. Desktop and tablet are untouched.
+   ========================================================================== */
+.rp-dots { display: none; }
+
+@media (max-width: 767px) {
+  :root { --header-h: 100px; }
+
+  /* Top bar: one frosted sheet across the full width, like a native app bar.
+     Row 1: photo + name, theme, PDF. Row 2: the section tabs, edge to edge. */
+  .site-header {
+    padding: 8px 0 0;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header::before { display: none; }
+  .site-header, .header-bar { max-width: 100vw; }
+  .header-bar { overflow-x: clip; }
+  .header-bar { gap: 6px var(--s-2); }
+  .site-header .brand {
+    height: 36px; padding: 0; gap: 10px; background: none; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none; font-size: 16px;
+  }
+  .brand-mark { width: 32px; height: 32px; }
+  .nav-actions { gap: 6px; }
+  .site-header .icon-btn {
+    width: 36px; height: 36px; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .nav-pdf { height: 36px; padding: 0 14px; font-size: 14px; }
+  .section-nav {
+    margin: 0 calc(-1 * var(--gutter)); width: calc(100% + 2 * var(--gutter)); min-width: 0; flex: 0 0 auto;
+    padding: 4px 0 6px; border-radius: 0; background: none; box-shadow: none;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .section-nav ul {
+    padding: 0 var(--gutter); scroll-padding-inline: var(--gutter);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
+  }
+  .section-nav a { padding: 7px 13px; font-size: 14px; }
+  .nav-indicator { top: 4px; height: calc(100% - 10px); }
+
+  /* Rhythm: tighter sections and headings so the page reads like one scroll, not a stack of posters */
+  .section { padding: var(--s-7) 0; }
+  .rp-head { margin-bottom: var(--s-5); }
+  .rp-num { font-size: 44px; margin-bottom: 6px; }
+  .rp-head .title-section { font-size: 30px; line-height: 1.1; }
+
+  /* Hero */
+  .rp-hero .title-2tone { font-size: 42px; }
+  .rp-hero .lead { font-size: 17px; }
+  .rp-hero .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rp-hero .btn-row .btn { white-space: nowrap; padding-inline: 14px; justify-content: center; }
+  .rp-hero .btn-row .btn { justify-content: center; width: 100%; }
+  .rp-stats { gap: var(--s-5) var(--s-4); }
+  .rp-stats dd { font-size: 40px; }
+
+  /* 01 Profile: the three "I do" cards become compact rows with the icon beside the text */
+  .rp-body { font-size: 17px; }
+  .rp-does { gap: 10px; }
+  .rp-does li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; padding: 16px; }
+  .rp-does .rp-icon { grid-row: span 2; }
+  .rp-does h3 { margin-top: 0; font-size: 17px; align-self: end; }
+  .rp-does p { margin-top: 2px; font-size: 14px; }
+
+  /* 02 Experience */
+  .rp-timeline { gap: var(--s-5); }
+  .rp-timeline > li { padding-left: var(--s-5); gap: 4px; }
+  .rp-job ul { font-size: 15px; }
+
+  /* 03 Education */
+  .rp-edu { gap: 10px; }
+  .rp-edu li { padding: 18px; gap: 4px; }
+  .rp-edu h3 { font-size: 18px; }
+  .rp-edu time { padding-top: var(--s-2); }
+
+  /* 04 Skills: folders a little closer together (the fans still have room to open upward) */
+  .tk-grid { row-gap: 96px; }
+
+  /* 05 Projects: a sideways, snapping carousel with the next card peeking in */
+  .rp-projects {
+    display: flex; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 12px; scroll-padding-inline: var(--gutter);
+  }
+  .rp-projects::-webkit-scrollbar { display: none; }
+  .rp-projects > li { flex: 0 0 84%; scroll-snap-align: start; }
+  .rp-projects .scroll-reveal { opacity: 1; transform: none; } /* every card is ready before it slides in */
+  a.rp-project:hover { transform: none; }
+  .rp-dots { display: flex; justify-content: center; gap: 6px; margin-top: var(--s-2); }
+  .rp-dots[hidden] { display: none; }
+  .rp-dots button {
+    width: 7px; height: 7px; padding: 0; border-radius: var(--r-pill); background: var(--text-3); opacity: 0.35;
+    transition: width .3s var(--ease), opacity .3s;
+  }
+  .rp-dots button[aria-current="true"] { width: 20px; opacity: 1; background: var(--text); }
+  .rp-more { margin-top: var(--s-5); }
+
+  /* 06 Awards: the years read as small headers, not posters */
+  .rp-awards { gap: var(--s-5); }
+  .rp-awards h3 { font-size: 30px; }
+  .rp-awards ul { margin-top: var(--s-2); }
+
+  /* 07 Contact: full-width actions, like a native sheet */
+  .rp-contact-card { gap: var(--s-5); padding: 22px; }
+  .rp-contact .btn-row { display: grid; gap: 10px; margin-top: var(--s-5); }
+  .rp-contact .btn-row .btn { justify-content: center; width: 100%; }
+
+  /* Footer: name and buttons on top, the two link lists side by side */
+  .footer-top { padding: var(--s-7) 0 var(--s-5); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--s-6) var(--s-4); }
+  .footer-about { grid-column: 1 / -1; }
+  .footer-name { font-size: 28px; }
+  .footer-about .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s-4); }
+  .footer-grid li + li { margin-top: 0; }
+  .footer-grid li a { padding-block: 6px; }
+  .footer-note { margin-top: var(--s-6); padding-right: 140px; }
 }

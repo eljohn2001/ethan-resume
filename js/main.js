@@ -4,6 +4,7 @@ import { printResume } from './print.js';
 import { initToolkit } from './toolkit.js';
 import { initHalftone } from './halftone.js';
 import { initBadge } from './badge.js';
+import { initCarousel } from './carousel.js';
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {
@@ -134,6 +135,7 @@ function boot() {
   initToolkit();
   initHalftone(document.querySelector('[data-halftone]'));
   initBadge();
+  initCarousel(document.querySelector('[data-carousel]'));
   document.querySelectorAll('[data-paper-print]').forEach((b) => b.addEventListener('click', printResume));
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 }

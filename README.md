@@ -27,6 +27,7 @@ js/folder-art.js    the folder artwork
 js/print.js         "Download PDF": prints the resume sheet
 js/badge.js         the swinging ID card in the hero
 js/halftone.js      the dotted "eljohn" wordmark in the footer
+js/carousel.js      swipeable projects carousel and dots on phones
 assets/             portrait, project shots, icons, favicon, 3D character
 ```
 
